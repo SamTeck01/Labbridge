@@ -453,8 +453,9 @@ export default function Lab3DScene({
       baseYaw: 0,
     },
     pendulum: {
-      pos: new THREE.Vector3(-4.5, 1.5, 5.0),
-      lookAt: new THREE.Vector3(-4.5, 1.25, 4.0),
+      // Stand back far enough to see the whole pendulum: clamp and pivot (~1.9 m) down to the bob
+      pos: new THREE.Vector3(-4.5, 1.5, 5.3),
+      lookAt: new THREE.Vector3(-4.5, 1.44, 4.0),
       baseYaw: 0,
     },
   });
