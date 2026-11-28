@@ -53,10 +53,17 @@ export class TitrationBench {
   private y50 = 0;
 
   /** focus: point the student's view at something (null = back to the normal work view). */
-  private constructor(private scene: THREE.Scene, rig: THREE.Object3D, private hands: FirstPersonHands, private focus: (p: THREE.Vector3 | null) => void) {
+  /** Everything this bench adds to the room lives in one group, so hiding the practical hides it all. */
+  private scene: THREE.Scene;
+  private constructor(realScene: THREE.Scene, rig: THREE.Object3D, private hands: FirstPersonHands, private focus: (p: THREE.Vector3 | null) => void) {
     this.rig = rig;
-    this.drops = new Drops(scene, '#dfeaff');
-    this.stream = new PourStream(scene, '#dfeaff');
+    const layer = new THREE.Group();
+    layer.name = 'titration-layer';
+    realScene.add(layer);
+    // Liquids hide themselves when empty by toggling their own mesh, which used to override the table switch
+    this.scene = layer as unknown as THREE.Scene;
+    this.drops = new Drops(this.scene, '#dfeaff');
+    this.stream = new PourStream(this.scene, '#dfeaff');
   }
 
   static async create(scene: THREE.Scene, rig: THREE.Object3D, hands: FirstPersonHands, focus: (p: THREE.Vector3 | null) => void) {

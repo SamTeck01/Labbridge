@@ -147,6 +147,11 @@ export class FirstPersonHands {
     return this.camera.localToWorld(local);
   }
 
+  /** Where a hand's wrist is now (world). */
+  wristOf(side: Side) {
+    return (this.hands[side]?.pose.wrist ?? new THREE.Vector3()).clone();
+  }
+
   /** Move a hand; resolves when it arrives. */
   move(side: Side, target: Partial<HandPose>, dur = 0.6, steer: Hand['steer'] = null): Promise<void> {
     const h = this.hands[side];

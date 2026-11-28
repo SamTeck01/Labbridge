@@ -415,8 +415,8 @@ export default function Lab3DScene({
     },
     // Chemistry is a standing workbench: apparatus at the front edge, student standing close over it
     chemistry: {
-      pos: new THREE.Vector3(4.5, 1.44, -2.34),
-      lookAt: new THREE.Vector3(4.5, 1.04, -2.98),
+      pos: new THREE.Vector3(4.5, 1.5, -2.2),
+      lookAt: new THREE.Vector3(4.5, 1.2, -2.98),
       baseYaw: 0,
     },
     physics: {
@@ -1133,12 +1133,19 @@ export default function Lab3DScene({
       handsPromise.then((ok) => {
         if (!ok || disposed) return;
         const beforeTitration = new Set(scene.children);
+        const titrationLayerOf = () => scene.children.find((c) => c.name === 'titration-layer' && !beforeTitration.has(c));
         TitrationBench.create(scene, chemRig, hands, setFocus)
           .then((bench) => {
             if (disposed) return;
             // Its bottle and cylinder are added straight to the scene: they belong to the titration
             // practical, so they hide when rates or chromatography use this table
-            const added = scene.children.filter((c) => !beforeTitration.has(c) && c.position.x > 2 && c.position.z < -1.5);
+            const box = new THREE.Box3();
+            const ctr = new THREE.Vector3();
+            const added = scene.children.filter((c) => {
+              if (beforeTitration.has(c)) return false;
+              box.setFromObject(c).getCenter(ctr); // liquids are built in world space at the origin, so test their real extent
+              return c === titrationLayerOf() || (ctr.x > 2 && ctr.z < -1.5);
+            });
             added.forEach((c) => (c.userData.keepSeparate = true));
             stationObjectsRef.current.set('chemistry', [...(stationObjectsRef.current.get('chemistry') ?? []), ...added]);
             const shown = tableShowsRef.current.chemistry;

@@ -118,7 +118,15 @@ export class FlameBench extends BenchBase {
       const at = tip.getWorldPosition(new THREE.Vector3());
       pose.wrist.addScaledVector(target.clone().sub(at), 0.45);
     };
-    return this.hands.move('right', { wrist: target.clone().add(new THREE.Vector3(0.1, 0.02, 0.03)) }, dur, steer);
+    return this.hands.move('right', { wrist: target.clone().add(new THREE.Vector3(0.1, 0.02, 0.03)) }, dur, steer).then(async () => {
+      // On a slow device the per-frame steering gets only a frame or two: finish with exact corrections
+      for (let i = 0; i < 3; i++) {
+        const err = target.clone().sub(tip.getWorldPosition(new THREE.Vector3()));
+        if (err.length() < 0.004) break;
+        const wrist = this.hands.wristOf('right').add(err);
+        await this.hands.move('right', { wrist }, 0.12);
+      }
+    });
   }
 
   private async pickUpLoop() {
