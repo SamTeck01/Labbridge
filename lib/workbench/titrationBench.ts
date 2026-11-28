@@ -17,13 +17,16 @@ import { Drops, LiquidColumn, LiquidInVessel, PourStream } from '@/lib/workbench
 const FLASK_PROFILE: [number, number][] = [
   [0, 0.035], [0.003, 0.0395], [0.008, 0.0405], [0.045, 0.0325], [0.085, 0.0205], [0.105, 0.0145], [0.128, 0.014],
 ];
-const CLEAR = new THREE.Color('#e8f1ff');
+// Acid is colourless, but a faint blue tint and some opacity make the level readable through the glass
+const CLEAR = new THREE.Color('#b9d7f0');
 const PINK = new THREE.Color('#ff3d9a');
 const NAOH_BOTTLE_START_ML = 400;
 /** A realistic starting reading: 0.10-0.60 mL, in 0.05 mL steps. */
 const pickFillReading = () => (2 + Math.floor(Math.random() * 11)) * 0.05;
 
 export class TitrationBench {
+  private stirBar!: THREE.Mesh;
+  private stirBarPivot = new THREE.Object3D();
   private busy = false;
   private queued: string | null = null;
   private rig: THREE.Object3D;
@@ -81,7 +84,14 @@ export class TitrationBench {
     const r = 0.0052 * this.scale;
     this.buretteStem = new LiquidColumn(this.scene, new THREE.Vector3(tip.x, tip.y + 0.03 * this.scale, tip.z), r, fifty.y - (tip.y + 0.03 * this.scale), '#bcd6f5');
     this.buretteMain = new LiquidColumn(this.scene, fifty, r, zero.y - fifty.y, '#bcd6f5', true);
-    this.flask = new LiquidInVessel(this.scene, flaskBase, FLASK_PROFILE.map(([y, rr]) => [y * this.scale, rr * this.scale]), '#e8f1ff');
+    this.flask = new LiquidInVessel(this.scene, flaskBase, FLASK_PROFILE.map(([y, rr]) => [y * this.scale, rr * this.scale]), '#b9d7f0');
+    this.flask.material.opacity = 0.75;
+    // Magnetic stir bar on the flask floor: spins when the stirrer is on, so switching it on is visible
+    this.stirBar = new THREE.Mesh(new THREE.CapsuleGeometry(0.0035 * this.scale, 0.018 * this.scale, 4, 8), new THREE.MeshStandardMaterial({ color: '#f4f4f4', roughness: 0.4 }));
+    this.stirBar.rotation.z = Math.PI / 2;
+    this.stirBarPivot.position.copy(flaskBase).add(new THREE.Vector3(0, 0.004 * this.scale, 0));
+    this.stirBarPivot.add(this.stirBar);
+    this.scene.add(this.stirBarPivot);
 
     // Props beside the rig, near the bench edge
     const rigPos = this.rig.getWorldPosition(new THREE.Vector3());
@@ -389,6 +399,7 @@ export class TitrationBench {
   update(delta: number) {
     this.syncFromStore();
     const c = labStore.get().chemistry;
+    this.stirBarPivot.rotation.y += (c.stirrerRPM / 60) * Math.PI * 2 * delta * 0.25;
 
     // Colour: permanent pink past pH 8.2, transient flashes near the endpoint that stirring disperses
     const permanent = c.indicatorAdded ? THREE.MathUtils.smoothstep(c.phValue, 8.0, 9.5) : 0;

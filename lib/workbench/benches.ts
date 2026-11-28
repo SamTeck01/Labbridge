@@ -793,8 +793,9 @@ export class BalanceBench extends BenchBase {
     }
     const door = this.node('res_balance_door');
     if (door) {
+      // The side glass slides forward, towards the student, as on a real analytical balance
       if (this.doorBaseZ === null) this.doorBaseZ = door.position.z;
-      door.position.z = damp(door.position.z, this.doorBaseZ - (s.doorsOpen ? 0.2 : 0), 7, delta);
+      door.position.z = damp(door.position.z, this.doorBaseZ + (s.doorsOpen ? 0.13 : 0), 7, delta);
     }
     // Heap of sample in the boat
     const sample = Math.max(0, s.massOnPan - BOAT_MASS);

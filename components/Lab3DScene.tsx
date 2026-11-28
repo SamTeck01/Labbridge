@@ -431,8 +431,8 @@ export default function Lab3DScene({
     },
     // Fume hood against the back wall: stand at the sash and look down at the worktop (flame test)
     hood: {
-      pos: new THREE.Vector3(0, 1.45, -10.2),
-      lookAt: new THREE.Vector3(0, 1.02, -11.0),
+      pos: new THREE.Vector3(0, 1.52, -10.25),
+      lookAt: new THREE.Vector3(0, 1.0, -11.05),
       baseYaw: 0,
     },
     // Four tables: the other practicals load onto a main table in place of its usual apparatus
