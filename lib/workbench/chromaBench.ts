@@ -58,11 +58,11 @@ export class ChromaBench extends BenchBase {
     INKS.forEach((ink, i) => {
       const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.13, 10), new THREE.MeshStandardMaterial({ color: ink.dyes[0].colour, roughness: 0.4 }));
       pen.rotation.z = Math.PI / 2;
-      pen.position.set(-0.12, 0.005, -0.06 + i * 0.022);
+      pen.position.set(-0.12, 0.005, -0.07 + i * 0.035); // spaced so the three pens never touch
       inks.add(pen);
       const tag = label(ink.name, 0.03, 0.01);
       tag.rotation.x = -Math.PI / 2;
-      tag.position.set(-0.03, 0.002, -0.06 + i * 0.022);
+      tag.position.set(-0.03, 0.002, -0.07 + i * 0.035);
       inks.add(tag);
     });
     tagAll(inks, 'chroma_inks', 'Inks: A, B and the unknown', 'Spot all three on the baseline', 'chroma');

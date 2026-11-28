@@ -86,7 +86,7 @@ export class FlameBench extends BenchBase {
     }
     // A light for the flame glow on desktop; phones skip it (every light costs shading on every surface)
     if (!isMobileOrTouchDevice()) {
-      this.light = new THREE.PointLight('#ffb35c', 0, 1.4, 2);
+      this.light = new THREE.PointLight('#ffb35c', 0, 0.5, 2); // short reach: lights the burner area, not the sash rail
       this.light.position.copy(base).add(new THREE.Vector3(0, 0.05, 0));
       scene.add(this.light);
     }
@@ -110,23 +110,30 @@ export class FlameBench extends BenchBase {
     return labStore.get().flame;
   }
 
-  /** Move the right hand so the loop tip lands on `target` (steered every frame). */
-  private tipTo(target: THREE.Vector3, dur = 0.5) {
+  /**
+   * Move the right hand so the loop tip lands on `target`. The tip's offset from the wrist is measured
+   * and the wrist placed directly (no per-frame steering, which a slow device gets only a frame or two of),
+   * then up to two small corrections absorb the change in hand angle.
+   */
+  private async tipTo(target: THREE.Vector3, dur = 0.5) {
     const tip = this.node('anchor_loop_tip');
-    if (!tip) return Promise.resolve();
-    const steer = (pose: { wrist: THREE.Vector3 }) => {
-      const at = tip.getWorldPosition(new THREE.Vector3());
-      pose.wrist.addScaledVector(target.clone().sub(at), 0.45);
+    if (!tip) return;
+    const H = this.hands;
+    const tipNow = () => {
+      tip.updateWorldMatrix(true, false);
+      return tip.getWorldPosition(new THREE.Vector3());
     };
-    return this.hands.move('right', { wrist: target.clone().add(new THREE.Vector3(0.1, 0.02, 0.03)) }, dur, steer).then(async () => {
-      // On a slow device the per-frame steering gets only a frame or two: finish with exact corrections
-      for (let i = 0; i < 3; i++) {
-        const err = target.clone().sub(tip.getWorldPosition(new THREE.Vector3()));
-        if (err.length() < 0.004) break;
-        const wrist = this.hands.wristOf('right').add(err);
-        await this.hands.move('right', { wrist }, 0.12);
-      }
-    });
+    if (!this.holding) {
+      await H.move('right', { wrist: target.clone().add(new THREE.Vector3(0.1, 0.02, 0.03)) }, dur);
+      return;
+    }
+    const offset = tipNow().sub(H.wristOf('right'));
+    await H.move('right', { wrist: target.clone().sub(offset) }, dur);
+    for (let i = 0; i < 2; i++) {
+      const err = target.clone().sub(tipNow());
+      if (err.length() < 0.004) break;
+      await H.move('right', { wrist: H.wristOf('right').add(err) }, 0.15);
+    }
   }
 
   private async pickUpLoop() {
@@ -391,7 +398,7 @@ export class FlameBench extends BenchBase {
     }
     if (this.light) {
       this.light.color.copy(outerMat.color);
-      this.light.intensity = (s.airOpen ? 0.35 : 1.1) * flick + this.saltStrength * 0.9;
+      this.light.intensity = ((s.airOpen ? 0.35 : 1.1) * flick + this.saltStrength * 0.9) * 0.5;
     }
   }
 

@@ -32,6 +32,7 @@ export class RatesBench extends BenchBase {
   private acidCyl = new THREE.Group();
   readonly watch = new Stopwatch('rates_watch', 'rates');
   private cloud = 0;
+  private crossMat!: THREE.MeshStandardMaterial;
   private flaskVolume = 0;
 
   constructor(scene: THREE.Scene, origin: THREE.Vector3, hands: FirstPersonHands, focus: Focus) {
@@ -43,7 +44,10 @@ export class RatesBench extends BenchBase {
     // White paper with a bold black cross; the flask stands on it
     const paper = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.001, 0.16), MAT.paper);
     paper.position.set(0, 0.0005, 0.02);
-    const x1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.0012, 0.012), MAT.black);
+    // The cross fits under the flask base, and fades as you'd see it through the cloudy liquid
+    this.crossMat = (MAT.black as THREE.MeshStandardMaterial).clone();
+    this.crossMat.transparent = true;
+    const x1 = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.0012, 0.01), this.crossMat);
     x1.rotation.y = Math.PI / 4;
     x1.position.set(0, 0.0012, 0.02);
     const x2 = x1.clone();
@@ -182,6 +186,7 @@ export class RatesBench extends BenchBase {
     const m = this.flask.material;
     m.color.set('#eef4f8').lerp(new THREE.Color('#efe6b0'), Math.min(1, this.cloud));
     m.opacity = 0.35 + Math.min(1, this.cloud) * 0.63;
+    this.crossMat.opacity = 1 - 0.95 * Math.min(1, this.cloud);
     this.flask.update(this.flaskVolume, 0);
     if (this.pour) this.stream.update(delta, this.pour.from(), this.pour.to, 1);
     else this.stream.update(delta, new THREE.Vector3(), new THREE.Vector3(), 0);
