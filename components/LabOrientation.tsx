@@ -61,7 +61,7 @@ export default function LabOrientation({ isTouch, libraryOpened, metCurie, onOpe
       body: (
         <>
           She runs this lab: the woman in the white coat in the middle of the room. Walk up to her and she will help you choose a practical.{' '}
-          <button onClick={onOpenLibrary} className="underline text-teal-300">Or open the list now</button>
+          <button onClick={onOpenLibrary} className="underline text-[#0f5f59]">Or open the list now</button>
         </>
       ),
     },
@@ -92,29 +92,29 @@ export default function LabOrientation({ isTouch, libraryOpened, metCurie, onOpe
 
   return (
     <div
-      className={`absolute z-[45] left-1/2 -translate-x-1/2 w-[min(92vw,360px)] ${isTouch ? 'top-16' : 'bottom-4'} [@media(max-height:500px)]:top-auto [@media(max-height:500px)]:bottom-2 [@media(max-height:500px)]:w-[min(46vw,320px)] [@media(max-height:500px)]:p-2 bg-slate-900/95 border border-slate-700 rounded-2xl p-3 text-slate-100 shadow-2xl`}
+      className={`absolute z-[45] left-1/2 -translate-x-1/2 w-[min(92vw,360px)] ${isTouch ? 'top-16' : 'bottom-4'} [@media(max-height:500px)]:top-auto [@media(max-height:500px)]:bottom-2 [@media(max-height:500px)]:w-[min(46vw,320px)] [@media(max-height:500px)]:p-2 notebook p-3`}
       role="region"
       aria-label="Lab orientation"
     >
       <div className="flex items-center gap-2 mb-2">
-        <p className="text-xs font-semibold text-teal-400 flex-1">Your first visit · {tasks.filter((t) => t.done).length}/{tasks.length}</p>
-        <button onClick={close} className="p-1 -m-1 text-slate-400 hover:text-white text-xs flex items-center gap-1" aria-label="Skip orientation">
+        <p className="text-xs font-semibold text-[#0f5f59] flex-1">Your first visit: {tasks.filter((t) => t.done).length}/{tasks.length}</p>
+        <button onClick={close} className="p-1 -m-1 text-[#667085] hover:text-[#1d2939] text-xs flex items-center gap-1" aria-label="Skip orientation">
           Skip <X className="w-3.5 h-3.5" />
         </button>
       </div>
       {allDone ? (
         <div className="text-sm">
           <p className="mb-2">You know how the lab works. Every practical follows the same pattern: aim, apparatus and safety, then the steps, your results, and feedback.</p>
-          <button onClick={close} className="w-full min-h-10 rounded-lg bg-teal-600 hover:bg-teal-500 text-sm font-semibold">Got it</button>
+          <button onClick={close} className="w-full min-h-10 rounded-lg bg-[#0f5f59] hover:bg-[#0c4f4a] text-white text-sm font-semibold">Got it</button>
         </div>
       ) : (
         <ol className="space-y-1">
           {tasks.map((t, i) => (
-            <li key={t.title} className={`flex gap-2 text-sm [@media(max-height:500px)]:text-xs ${i === current ? 'text-white' : 'text-slate-500 [@media(max-height:500px)]:hidden'}`}>
-              {t.done ? <CheckCircle2 className="w-4 h-4 text-teal-500 shrink-0 mt-0.5" /> : <Circle className={`w-4 h-4 shrink-0 mt-0.5 ${i === current ? 'text-teal-400' : ''}`} />}
+            <li key={t.title} className={`flex gap-2 text-sm [@media(max-height:500px)]:text-xs ${i === current ? 'text-white' : 'text-[#98a2b3] [@media(max-height:500px)]:hidden'}`}>
+              {t.done ? <CheckCircle2 className="w-4 h-4 text-[#0f5f59] shrink-0 mt-0.5" /> : <Circle className={`w-4 h-4 shrink-0 mt-0.5 ${i === current ? 'text-[#0f5f59]' : ''}`} />}
               <div>
                 <span className={t.done ? 'line-through' : ''}>{t.title}</span>
-                {i === current && <p className="text-xs text-slate-300 mt-0.5 leading-relaxed [@media(max-height:500px)]:line-clamp-3">{t.body}</p>}
+                {i === current && <p className="text-xs text-[#344054] mt-0.5 leading-relaxed [@media(max-height:500px)]:line-clamp-3">{t.body}</p>}
               </div>
             </li>
           ))}

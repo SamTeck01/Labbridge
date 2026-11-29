@@ -86,22 +86,22 @@ export default function VirtualJoystick({ onMove, className = '' }: VirtualJoyst
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`w-full h-full rounded-full bg-slate-950/80 backdrop-blur-2xl border-2 transition-colors flex items-center justify-center cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.7)] ${
-          isActive ? 'border-emerald-400 bg-slate-900/90 shadow-[0_0_20px_#10b98144]' : 'border-slate-700/60'
+        className={`w-full h-full rounded-full bg-[#fbfcfa]/85 border transition-colors flex items-center justify-center cursor-pointer shadow-[0_6px_18px_-8px_rgba(16,24,40,0.45)] ${
+          isActive ? 'border-[#0f5f59]' : 'border-[#d0d5dd]'
         }`}
       >
         {/* Direction Crosshair Markings */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
-          <div className="w-0.5 h-16 bg-slate-400" />
-          <div className="absolute h-0.5 w-16 bg-slate-400" />
+          <div className="w-px h-16 bg-[#98a2b3]" />
+          <div className="absolute h-px w-16 bg-[#98a2b3]" />
         </div>
 
         {/* Joystick Thumb Knob */}
         <div
           className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform ${
             isActive
-              ? 'bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 shadow-emerald-500/40 scale-105'
-              : 'bg-gradient-to-br from-slate-700 to-slate-800 text-slate-300 border border-slate-600'
+              ? 'bg-[#0f5f59] text-white scale-105'
+              : 'bg-white text-[#667085] border border-[#d0d5dd]'
           }`}
           style={{
             transform: `translate(${knobPos.x}px, ${knobPos.y}px)`,

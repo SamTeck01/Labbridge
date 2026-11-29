@@ -88,27 +88,27 @@ export default function MiniMapRadar({
       <div className="absolute top-4 right-4 z-40 pointer-events-auto">
         <button
           onClick={handleTogglePause}
-          className="relative w-[88px] h-[88px] rounded-full bg-slate-950/85 backdrop-blur-xl border-2 border-emerald-500/40 hover:border-emerald-400 p-0 shadow-[0_8px_30px_rgba(0,0,0,0.7)] group transition-transform active:scale-95 flex items-center justify-center overflow-hidden"
+          className="relative w-[88px] h-[88px] rounded-full notebook !rounded-full p-0 group transition-transform active:scale-95 flex items-center justify-center overflow-hidden"
           title="Click to Pause Experiment & Open Map Menu"
         >
           {/* Radar Background Grid Rings */}
-          <div className="absolute inset-0 rounded-full border border-emerald-500/20" />
-          <div className="absolute inset-2.5 rounded-full border border-emerald-500/15" />
-          <div className="absolute inset-5 rounded-full border border-emerald-500/10" />
+          
+          
+          
 
           {/* Crosshairs */}
-          <div className="absolute inset-x-0 top-1/2 h-[1px] bg-emerald-500/20" />
-          <div className="absolute inset-y-0 left-1/2 w-[1px] bg-emerald-500/20" />
+          
+          
 
           {/* Rotating Radar Sweep Line */}
-          <div className="absolute inset-0 rounded-full origin-center pointer-events-none animate-[spin_4s_linear_infinite] bg-gradient-to-tr from-transparent via-emerald-500/15 to-transparent" />
+          
 
           {/* Fixed Station Dot Markers */}
           {stations.map((st) => (
             <div
               key={st.id}
               style={{ left: `${st.x}px`, top: `${st.y}px` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full border border-black shadow"
+              className="absolute -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full border border-white"
             >
               <div
                 style={{ backgroundColor: st.color }}
@@ -127,14 +127,14 @@ export default function MiniMapRadar({
             className="absolute pointer-events-none transition-transform duration-75"
           >
             {/* Viewing Field Cone */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-b-[12px] border-b-emerald-400/40" />
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-b-[12px] border-b-[#0f5f59]/40" />
             {/* Player Center Dot */}
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-white shadow-[0_0_8px_#34d399]" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#0f5f59] border border-white" />
           </div>
 
           {/* Mini-Map Overlay Hover Label */}
-          <div className="absolute bottom-1 px-1.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[8px] font-mono text-emerald-400/90 font-bold border border-emerald-500/30 group-hover:scale-105 transition-transform flex items-center gap-1">
-            <Pause className="w-2 h-2" /> MAP
+          <div className="absolute bottom-1 px-1.5 py-0.5 rounded-full bg-white text-[9px] text-[#344054] font-semibold border border-[#d0d5dd] group-hover:scale-105 transition-transform flex items-center gap-1">
+            Map
           </div>
         </button>
       </div>
