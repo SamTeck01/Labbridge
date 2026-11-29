@@ -191,12 +191,23 @@ export class TitrationBench {
     await H.rest('right', 0.5);
   }
 
+  /** Final exact placement: on a slow device per-frame steering only gets a frame or two to work. */
+  private async settle(point: () => THREE.Vector3, aim: THREE.Vector3) {
+    for (let i = 0; i < 2; i++) {
+      this.rig.updateWorldMatrix(true, true);
+      const err = aim.clone().sub(point());
+      if (err.length() < 0.004) return;
+      await this.hands.move('right', { wrist: this.hands.wristOf('right').add(err) }, 0.15);
+    }
+  }
+
   /** Tilt the held vessel so its lip sits just above `target`, pour `ml` at `rate` mL/s. */
   private async pourFrom(vessel: THREE.Object3D, target: THREE.Vector3, tilt: number, onPour: (dt: number) => boolean) {
     const H = this.hands;
     const lipObj = vessel.getObjectByName('anchor_lip')!;
     const lip = () => lipObj.getWorldPosition(new THREE.Vector3());
-    const aim = target.clone().add(new THREE.Vector3(0, 0.035, 0));
+    // Pour at the front of the flask mouth, clear of the burette tip that hangs over its centre
+    const aim = target.clone().add(new THREE.Vector3(0.008, 0.035, 0.024));
     // Keep the lip over the target while tilting: nudge the wrist by the lip error every frame
     const steer = (pose: { wrist: THREE.Vector3 }) => {
       const err = aim.clone().sub(lip());
@@ -204,6 +215,7 @@ export class TitrationBench {
     };
     await H.move('right', { wrist: aim.clone().add(new THREE.Vector3(0.08, 0.1, 0.04)) }, 0.6, steer);
     await H.move('right', { twist: tilt }, 0.7, steer);
+    await this.settle(lip, aim);
     this.pour = { from: lip, to: target, flow: 1 };
     soundFx.playDropLiquid();
     await new Promise<void>((resolve) => {
@@ -271,9 +283,10 @@ export class TitrationBench {
     await H.move('right', { wrist: pinch.clone().add(new THREE.Vector3(0, 0.1, 0)) }, 0.4);
     const mouth = this.anchor('anchor_flask_mouth')!;
     const tip = () => tipObj.getWorldPosition(new THREE.Vector3());
-    const aim = mouth.clone().add(new THREE.Vector3(0, 0.03, 0));
+    const aim = mouth.clone().add(new THREE.Vector3(0.008, 0.03, 0.022));
     const steer = (pose: { wrist: THREE.Vector3 }) => pose.wrist.addScaledVector(aim.clone().sub(tip()), 0.25);
     await H.move('right', { wrist: aim.clone().add(new THREE.Vector3(0.03, 0.08, 0.03)) }, 0.6, steer);
+    await this.settle(tip, aim);
     await H.wait(0.3);
     // Three squeezes, three drops
     for (let i = 0; i < 3; i++) {
@@ -426,6 +439,10 @@ export class TitrationBench {
 
     if (this.pour) {
       this.stream.update(delta, this.pour.from(), this.pour.to, this.pour.flow);
+    } else if (c.buretteOpen && c.buretteML > 0) {
+      // A thin continuous thread from the tip while the tap is open (drops alone looked sparse on slow devices)
+      const tip = this.anchor('anchor_burette_tip');
+      if (tip) this.stream.update(delta, tip, new THREE.Vector3(tip.x, this.flaskSurfaceY(), tip.z), 0.3);
     } else {
       this.stream.update(delta, new THREE.Vector3(), new THREE.Vector3(), 0);
     }

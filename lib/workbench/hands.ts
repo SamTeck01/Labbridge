@@ -63,7 +63,17 @@ export class FirstPersonHands {
         m.castShadow = false;
         m.renderOrder = 5;
         // The coat sleeve is an open tube: draw its inside too, so reaching arms never look hollow
-        for (const mat of Array.isArray(m.material) ? m.material : [m.material]) mat.side = THREE.DoubleSide;
+        for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+          mat.side = THREE.DoubleSide;
+          // The inside of the cuff is shaded dark, so the cut end reads as a sleeve opening, not a hollow tube
+          mat.onBeforeCompile = (shader) => {
+            shader.fragmentShader = shader.fragmentShader.replace(
+              '#include <dithering_fragment>',
+              '#include <dithering_fragment>\n  gl_FragColor.rgb *= gl_FrontFacing ? 1.0 : 0.22;'
+            );
+          };
+          mat.needsUpdate = true;
+        }
       }
     });
     trimToForearms(model);
