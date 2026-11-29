@@ -93,7 +93,7 @@ const EYE_HEIGHT_SITTING = 1.28;
 
 // Furniture the student can't walk through: [centre x, centre z, half-width x, half-depth z]
 const PLAYER_RADIUS = 0.3;
-const HUD_BTN = 'min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl bg-[#0e1525]/90 hover:bg-[#162036] border border-white/10 text-[13px] font-medium text-slate-100';
+const HUD_BTN = 'min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl bg-[#fbfcfa]/95 hover:bg-white border border-[#d0d5dd] shadow-[0_4px_14px_-6px_rgba(16,24,40,0.35)] text-[13px] font-medium text-[#1d2939]';
 /** Practicals that share a table; the first is what the table shows until another is chosen. */
 const TABLES: Station[][] = [['biology', 'osmosis'], ['chemistry', 'rates', 'chroma'], ['physics', 'pendulum']];
 /** Hide the stool right under the student's work position (it would fill the bottom of the view). */
@@ -1815,17 +1815,17 @@ export default function Lab3DScene({
         <button
           onClick={() => setShowCurie(true)}
           aria-label={`Dr. Curie says: ${curieSpeech}. Open the chat`}
-          className={`absolute ${atWorkbench ? 'top-3 max-w-[min(60vw,520px)] py-2' : 'bottom-24'} [@media(max-height:500px)]:bottom-auto [@media(max-height:500px)]:top-3 [@media(max-height:500px)]:max-w-[42vw] [@media(max-height:500px)]:py-2 left-1/2 -translate-x-1/2 z-40 max-w-[min(92vw,520px)] text-left bg-white/95 text-slate-900 rounded-2xl px-4 py-3 shadow-2xl border border-slate-200 animate-in fade-in slide-in-from-bottom-2`}
+          className={`absolute ${atWorkbench ? 'top-3 max-w-[min(60vw,520px)] py-2' : 'bottom-24'} [@media(max-height:500px)]:bottom-auto [@media(max-height:500px)]:top-3 [@media(max-height:500px)]:max-w-[42vw] [@media(max-height:500px)]:py-2 left-1/2 -translate-x-1/2 z-40 max-w-[min(92vw,520px)] text-left notebook px-4 py-3 border-l-4 !border-l-[#0f5f59]`}
         >
-          <span className="block text-xs font-semibold text-teal-700 mb-0.5">Dr. Curie · Lab Manager</span>
+          <span className="block text-xs font-semibold text-[#0f5f59] mb-0.5">Dr. Curie</span>
           <span className="block text-sm [@media(max-height:500px)]:text-xs leading-snug [@media(max-height:500px)]:line-clamp-3">{curieSpeech}</span>
         </button>
       )}
 
       {/* At a workbench: no reticle; what's under the pointer is named at the top */}
       {atWorkbench && hoveredAction && (
-        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 pointer-events-none bg-slate-900/90 px-3 py-1.5 rounded-full border border-emerald-500/50 text-xs text-white">
-          {hoveredAction.label} <span className="text-emerald-300">· {hoveredAction.action}</span>
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none notebook !rounded-full px-3.5 py-1.5 text-xs">
+          <b className="font-semibold">{hoveredAction.label}</b> <span className="text-[#0f5f59]">{hoveredAction.action}</span>
         </div>
       )}
 
@@ -1866,17 +1866,20 @@ export default function Lab3DScene({
         <button onClick={() => setShowCurie(true)} className={`${HUD_BTN} px-3.5 gap-2 [@media(max-height:500px)]:hidden`}>
           <MessageCircle className="w-4 h-4" /> <span>Dr. Curie</span>
         </button>
+        <button onClick={() => { soundFx.playClick(); setIsPhoneOpen(true); }} className={HUD_BTN} aria-label="Lab phone: calculator, notes and quick travel" title="Lab phone">
+          <Smartphone className="w-4 h-4" />
+        </button>
       </div>
 
       {/* Top-Right Round Mini Map Radar (Click to Pause) */}
-      <LiveMiniMap
+      {!isSeated && <LiveMiniMap
         poseRef={poseRef}
         isSeated={isSeated}
         seatedStation={seatedStation}
         onTeleport={handleTeleport}
         onExitToLanding={onExitToLanding}
         onOpenPhone={() => setIsPhoneOpen(true)}
-      />
+      />}
 
       {/* Virtual Walking Joystick on Bottom-Left */}
       {!isSeated && (
@@ -1890,25 +1893,8 @@ export default function Lab3DScene({
         </div>
       )}
 
-      {/* Round Glassmorphism Phone Button at ~30% from the bottom */}
-      <div className="absolute bottom-[28%] right-6 z-40 pointer-events-auto">
-        <button
-          onClick={() => {
-            soundFx.playClick();
-            setIsPhoneOpen(true);
-          }}
-          className="flex flex-col items-center gap-1"
-          aria-label="Lab phone: calculator, notes and quick travel"
-        >
-          <span className="w-12 h-12 rounded-full bg-[#0e1525]/90 border border-white/15 hover:border-teal-400/60 grid place-items-center">
-            <Smartphone className="w-5 h-5 text-slate-100" />
-          </span>
-          <span className="text-[11px] text-slate-200 [text-shadow:0_1px_2px_rgba(0,0,0,0.8)]">Lab phone</span>
-        </button>
-      </div>
-
       {/* Contextual Action Buttons (Sit / Stand / Eyepieces) */}
-      <div className="absolute bottom-6 right-6 z-40 pointer-events-auto flex items-center gap-3">
+      <div className={`absolute ${atWorkbench ? "bottom-[4.25rem]" : "bottom-5"} right-5 z-40 pointer-events-auto flex items-center gap-3`}>
         {!isSeated && hoveredAction && !nearCurie && (
           <button
             onClick={() => {
@@ -1916,31 +1902,22 @@ export default function Lab3DScene({
                 sitDownAt(hoveredAction.station);
               }
             }}
-            className="px-4 py-3 rounded-full bg-emerald-500/90 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-xl shadow-emerald-950/60 backdrop-blur-xl border border-emerald-300 flex items-center gap-2 active:scale-95 transition-all"
+            className={`${HUD_BTN} px-4 gap-2`}
           >
             <Hand className="w-4 h-4" />
-            <span>{hoveredAction.category === 'stool' ? 'Sit Down' : 'Interact'}</span>
+            <span>{hoveredAction.category === 'stool' ? 'Sit at this bench' : 'Use'}</span>
           </button>
         )}
 
-        {isSeated && (
-          <button
-            onClick={standUp}
-            className="w-12 h-12 rounded-full bg-slate-900/90 hover:bg-slate-800 text-rose-400 border border-rose-500/40 shadow-xl backdrop-blur-xl flex items-center justify-center active:scale-95 transition-all"
-            title="Stand Up [Space / WASD]"
-          >
-            <Footprints className="w-5 h-5" />
-          </button>
-        )}
 
         {isSeated && seatedStation === 'biology' && (
           <button
             onClick={() => setIsViewingEyepieces(true)}
-            className="px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-xl backdrop-blur-xl border border-emerald-300 flex items-center gap-2 active:scale-95 transition-all"
+            className="min-h-10 px-4 rounded-xl bg-[#0f5f59] hover:bg-[#0c4f4a] text-white text-[13px] font-medium shadow-[0_4px_14px_-6px_rgba(16,24,40,0.45)] flex items-center gap-2"
             title="Look through Eyepieces [F]"
           >
             <Eye className="w-4 h-4" />
-            <span>Look in Oculars</span>
+            <span>Look through the eyepiece</span>
           </button>
         )}
       </div>
@@ -1948,11 +1925,8 @@ export default function Lab3DScene({
       {/* Seated Station Direct 3D Equipment Toolbar */}
       {/* At the workbench the hands do the work: just a way to step back */}
       {atWorkbench && (
-        <button
-          onClick={standUp}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-slate-900/85 border border-slate-600 text-sm text-white hover:bg-slate-800"
-        >
-          Step back from the bench
+        <button onClick={standUp} className={`absolute bottom-5 right-5 z-40 ${HUD_BTN} px-4 gap-2`} title="Leave the bench [Space]">
+          <ArrowLeft className="w-4 h-4" /> Leave bench
         </button>
       )}
 

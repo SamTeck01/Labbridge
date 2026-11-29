@@ -28,10 +28,10 @@ export const SKILL_LABEL: Record<ExamSkill, string> = {
  */
 export type MistakeKind = 'safety' | 'procedure' | 'measurement' | 'technique';
 export const MISTAKE_KIND: Record<MistakeKind, { label: string; tone: string }> = {
-  safety: { label: 'Safety', tone: 'text-rose-300 border-rose-500/40 bg-rose-500/10' },
-  procedure: { label: 'Procedure', tone: 'text-amber-300 border-amber-500/40 bg-amber-500/10' },
-  measurement: { label: 'Measurement', tone: 'text-sky-300 border-sky-500/40 bg-sky-500/10' },
-  technique: { label: 'Technique', tone: 'text-violet-300 border-violet-500/40 bg-violet-500/10' },
+  safety: { label: 'Safety', tone: 'text-[#912018] border-[#f5c2bd] bg-[#fdf0ef]' },
+  procedure: { label: 'Procedure', tone: 'text-[#93370d] border-[#f6d3a8] bg-[#fef6ec]' },
+  measurement: { label: 'Measurement', tone: 'text-[#0b4a6f] border-[#bcd7ea] bg-[#eef6fb]' },
+  technique: { label: 'Technique', tone: 'text-[#4a1fb8] border-[#d6ccf5] bg-[#f4f1fd]' },
 };
 
 export interface MistakeMeta {

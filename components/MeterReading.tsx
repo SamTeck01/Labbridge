@@ -44,27 +44,27 @@ export default function MeterReading({ amps, volts, onSubmit, onCancel }: { amps
   const valid = !Number.isNaN(I) && !Number.isNaN(V) && I >= 0 && I <= 1 && V >= 0 && V <= 10;
   const submit = () => valid && onSubmit(Math.round(I * 1000) / 1000, Math.round(V * 100) / 100);
   return (
-    <div className="fixed inset-0 z-[60] bg-slate-950/80 flex items-center justify-center p-3 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl p-4 text-slate-100 w-full max-w-md">
+    <div className="fixed inset-0 z-[60] bg-black/45 flex items-center justify-center p-3 overflow-y-auto">
+      <div className="notebook p-4 w-full max-w-md">
         <h3 className="text-sm font-semibold mb-1">Read the meters</h3>
-        <p className="text-xs text-slate-400 mb-3">Look straight at each needle. The ammeter (in series) gives the current through the resistor; the voltmeter (across it) gives the voltage across it.</p>
+        <p className="text-xs text-[#667085] mb-3">Look straight at each needle. The ammeter (in series) gives the current through the resistor; the voltmeter (across it) gives the voltage across it.</p>
         <div className="flex flex-wrap gap-3 justify-center mb-3">
           <Dial value={amps} max={1} unit="A" minor={0.02} />
           <Dial value={volts} max={10} unit="V" minor={0.2} />
         </div>
         <div className="flex gap-2">
-          <label className="flex-1 text-xs text-slate-400">
+          <label className="flex-1 text-xs text-[#667085]">
             Current I (A)
-            <input autoFocus inputMode="decimal" value={i} onChange={(e) => setI(e.target.value)} placeholder="e.g. 0.32" className="mt-1 w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-base tabular-nums" />
+            <input autoFocus inputMode="decimal" value={i} onChange={(e) => setI(e.target.value)} placeholder="e.g. 0.32" className="mt-1 w-full bg-white border border-[#d0d5dd] text-[#1d2939] rounded-lg px-3 py-2 text-base tabular-nums" />
           </label>
-          <label className="flex-1 text-xs text-slate-400">
+          <label className="flex-1 text-xs text-[#667085]">
             Voltage V (V)
-            <input inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} placeholder="e.g. 3.9" className="mt-1 w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-base tabular-nums" />
+            <input inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} placeholder="e.g. 3.9" className="mt-1 w-full bg-white border border-[#d0d5dd] text-[#1d2939] rounded-lg px-3 py-2 text-base tabular-nums" />
           </label>
         </div>
         <div className="flex gap-2 mt-3">
-          <button onClick={onCancel} className="px-3 min-h-11 rounded-lg bg-slate-800 text-sm">Cancel</button>
-          <button disabled={!valid} onClick={submit} className="flex-1 min-h-11 rounded-lg bg-teal-600 disabled:opacity-40 text-sm font-semibold">Record</button>
+          <button onClick={onCancel} className="px-3 min-h-11 rounded-lg bg-[#eaecf0] text-sm">Cancel</button>
+          <button disabled={!valid} onClick={submit} className="flex-1 min-h-11 rounded-lg bg-[#0f5f59] text-white disabled:opacity-40 text-sm font-semibold">Record</button>
         </div>
       </div>
     </div>

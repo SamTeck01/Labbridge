@@ -26,10 +26,10 @@ export default function LengthReading({ lengthCm, onSubmit, onCancel }: { length
   const valid = !Number.isNaN(v) && v > 0 && v < 100;
   const R = 1.8 * PX; // bob radius
   return (
-    <div className="fixed inset-0 z-[60] bg-slate-950/80 flex items-center justify-center p-3">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl p-4 text-slate-100 w-full max-w-sm">
+    <div className="fixed inset-0 z-[60] bg-black/45 flex items-center justify-center p-3">
+      <div className="notebook p-4 w-full max-w-sm">
         <h3 className="text-sm font-semibold mb-1">Measure the length</h3>
-        <p className="text-xs text-slate-400 mb-3">The rule reads from 0 at the point of suspension. A pendulum’s length is measured to the <b>centre</b> of the bob, to the nearest 0.5 cm.</p>
+        <p className="text-xs text-[#667085] mb-3">The rule reads from 0 at the point of suspension. A pendulum’s length is measured to the <b>centre</b> of the bob, to the nearest 0.5 cm.</p>
         <div className="flex gap-4 items-center">
           <svg width={150} height={H} className="rounded-lg bg-[#e9d3a7] shrink-0" role="img" aria-label="Metre rule beside the bob">
             {marks}
@@ -37,13 +37,13 @@ export default function LengthReading({ lengthCm, onSubmit, onCancel }: { length
             <circle cx={112} cy={y(lengthCm)} r={R} fill="#c9a227" stroke="#7c5e10" strokeWidth={2} />
           </svg>
           <div className="flex-1">
-            <label className="text-xs text-slate-400">
+            <label className="text-xs text-[#667085]">
               Length L (cm)
-              <input autoFocus inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && valid && onSubmit(v)} placeholder="e.g. 52.5" className="mt-1 w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-lg tabular-nums" />
+              <input autoFocus inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && valid && onSubmit(v)} placeholder="e.g. 52.5" className="mt-1 w-full bg-white border border-[#d0d5dd] text-[#1d2939] rounded-lg px-3 py-2 text-lg tabular-nums" />
             </label>
             <div className="flex gap-2 mt-3">
-              <button onClick={onCancel} className="px-3 min-h-11 rounded-lg bg-slate-800 text-sm">Cancel</button>
-              <button disabled={!valid} onClick={() => onSubmit(v)} className="flex-1 min-h-11 rounded-lg bg-teal-600 disabled:opacity-40 text-sm font-semibold">Record</button>
+              <button onClick={onCancel} className="px-3 min-h-11 rounded-lg bg-[#eaecf0] text-sm">Cancel</button>
+              <button disabled={!valid} onClick={() => onSubmit(v)} className="flex-1 min-h-11 rounded-lg bg-[#0f5f59] text-white disabled:opacity-40 text-sm font-semibold">Record</button>
             </div>
           </div>
         </div>
