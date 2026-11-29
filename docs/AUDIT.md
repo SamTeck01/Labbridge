@@ -95,3 +95,17 @@ The audit was run on the click-to-do version that is live now, by reading the co
 - no page errors.
 
 Run it with `npm run dev -- -p 3100` and then `node tools/tests/practicals.mjs`.
+
+## Update (late November 2026)
+
+- **Dr. Curie is the way in:** walk up to her, choose a practical, and she walks you to the table. She works offline, speaks, highlights apparatus, can do a step for you ("show me"), and nudges you when you're stuck. See `docs/CURIE_PLAN.md`; phases 0–3 are done.
+- **Four tables:** practicals share the biology, chemistry and physics tables. Weighing has the analytical table and flame tests the fume hood. Only the chosen practical's apparatus is shown and clickable.
+- **3D QA:** two rounds of testers covered every table. Fixed:
+  - the hollow sleeve and hidden kit leaking between practicals
+  - kit overhanging the table edge, and the stool filling the view
+  - pendulum and titration framing
+  - meter needles, flame glow, centrifuge scale and liquid visibility
+  - pour paths and the burette stream
+- **Open:**
+  - The flame-test loop reaching the flame still needs checking on a real device; the headless test machine renders 1–2 fps.
+  - Teacher and class view: needs a backend (Supabase or AWS) and is awaiting a decision.
