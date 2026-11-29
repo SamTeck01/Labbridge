@@ -1215,12 +1215,9 @@ export default function Lab3DScene({
       scene.add(resBench);
       resEquipmentRef.current = resBench;
       // The centrifuge isn't part of the weighing practical and dwarfs the balance: leave it out
-      const rotor = resBench.userData.rotor as THREE.Object3D | undefined;
-      if (rotor) {
-        let top: THREE.Object3D = rotor;
-        while (top.parent && top.parent !== resBench && top.parent.parent && top.parent.parent !== resBench) top = top.parent;
-        top.visible = false;
-      }
+      resBench.traverse((o) => {
+        if (/^(centrifuge_|rotor|lid_|start_button)/.test(o.name)) o.visible = false;
+      });
       handsPromise.then((ok) => {
         if (ok && !disposed) {
           benchesRef.current.research = new BalanceBench(scene, resBench, hands, setFocus);

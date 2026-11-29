@@ -397,7 +397,8 @@ export class TitrationBench {
     this.buretteStem.setFraction(c.buretteML > 0.3 ? 1 : 0);
     this.buretteMain.setFraction(c.buretteML / 50);
     const flaskMl = c.flaskAcidML + c.dispensedML + (c.indicatorAdded ? 0.15 : 0);
-    this.flask.update(flaskMl, Math.max(this.swirling * 0.7, Math.min(1, c.stirrerRPM / 800)));
+    // Drawn at twice its depth: 25 mL in a 250 mL flask is a shallow pool that read as a flat disc on screen
+    this.flask.update(flaskMl * 2, Math.max(this.swirling * 0.7, Math.min(1, c.stirrerRPM / 800)));
     this.bottleLiquid?.setFraction(this.bottleML / 500);
     this.cylinderLiquid?.setFraction(this.cylinderML / 25);
     if (force) this.flask.material.color.copy(CLEAR);

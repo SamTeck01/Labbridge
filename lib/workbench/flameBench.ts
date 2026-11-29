@@ -84,12 +84,7 @@ export class FlameBench extends BenchBase {
       card.userData.keepSeparate = true;
       scene.add(card);
     }
-    // A light for the flame glow on desktop; phones skip it (every light costs shading on every surface)
-    if (!isMobileOrTouchDevice()) {
-      this.light = new THREE.PointLight('#ffb35c', 0, 0.5, 2); // short reach: lights the burner area, not the sash rail
-      this.light.position.copy(base).add(new THREE.Vector3(0, 0.05, 0));
-      scene.add(this.light);
-    }
+    // No point light for the flame: its reflection on the glossy worktop showed as a glow blob at the sash rail
     // Invisible target so the student can tap "the flame"
     const zone = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.14, 8), new THREE.MeshBasicMaterial({ visible: false }));
     zone.position.copy(base).add(new THREE.Vector3(0, 0.07, 0));
