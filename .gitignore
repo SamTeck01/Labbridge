@@ -9,3 +9,9 @@ tsconfig.tsbuildinfo
 brag-output/work/
 ad/node_modules/
 ad/out/
+
+# Python bytecode
+__pycache__/
+*.pyc
+# Brag/ad renders
+brag-output/
