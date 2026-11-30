@@ -76,7 +76,10 @@ export async function POST(req: NextRequest) {
   }
 
   // Amazon Bedrock (AWS) as Dr. Curie's brain when AI_PROVIDER=bedrock; Gemini otherwise.
-  if (process.env.AI_PROVIDER === 'bedrock') return bedrockReply(messages, body.event, `[KNOWLEDGE]\n${String(body.knowledge || '').slice(0, 6000)}\n\n[LIVE LAB STATE]\n${String(body.labState || 'unknown').slice(0, 4000)}`);
+  if (process.env.AI_PROVIDER === 'bedrock') {
+    const viaAws = await bedrockReply(messages, body.event, `[KNOWLEDGE]\n${String(body.knowledge || '').slice(0, 6000)}\n\n[LIVE LAB STATE]\n${String(body.labState || 'unknown').slice(0, 4000)}`);
+    if (viaAws) return viaAws; // Bedrock unavailable: fall through to Gemini
+  }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -157,7 +160,7 @@ async function bedrockReply(messages: { role: string; content: string }[], event
     const lines = (text ? JSON.stringify({ text }) + '\n' : '') + JSON.stringify({ actions }) + '\n';
     return new Response(lines, { headers: { 'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store' } });
   } catch (error) {
-    console.error('Bedrock request failed:', error);
-    return new Response(JSON.stringify({ error: 'Dr. Curie could not respond.' }) + '\n', { headers: { 'Content-Type': 'application/x-ndjson' } });
+    console.error('Bedrock request failed, falling back to Gemini:', error);
+    return null;
   }
 }
