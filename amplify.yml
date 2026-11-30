@@ -1,0 +1,19 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm install --no-audit --no-fund
+    build:
+      commands:
+        # Amplify only passes console variables to the build; write the server-side ones for the Next.js runtime
+        - env | grep -E '^(AI_PROVIDER|BEDROCK_MODEL_ID|LB_AWS_|GEMINI_)' >> .env.production || true
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*

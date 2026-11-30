@@ -132,9 +132,12 @@ export async function POST(req: NextRequest) {
 
 /** Same contract as the Gemini path (NDJSON: {text} then {actions}), served by Amazon Bedrock's Converse API. */
 async function bedrockReply(messages: { role: string; content: string }[], event: string | undefined, context: string) {
-  const region = process.env.AWS_REGION || 'us-east-1';
+  const region = process.env.LB_AWS_REGION || process.env.AWS_REGION || 'us-east-1';
   const modelId = process.env.BEDROCK_MODEL_ID || 'amazon.nova-lite-v1:0';
-  const client = new BedrockRuntimeClient({ region });
+  // Amplify reserves AWS_* variable names, so the key can also come in as LB_AWS_* (Vercel uses the standard names)
+  const keyId = process.env.LB_AWS_ACCESS_KEY_ID;
+  const secret = process.env.LB_AWS_SECRET_ACCESS_KEY;
+  const client = new BedrockRuntimeClient({ region, ...(keyId && secret ? { credentials: { accessKeyId: keyId, secretAccessKey: secret } } : {}) });
   const msgs: Message[] = messages.map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: [{ text: m.content }] }));
   const last = event ? `${context}\n\n[LAB EVENT - react as lab manager, briefly] ${event}` : `${context}\n\n${messages[messages.length - 1]?.content ?? ''}`;
   if (event || !msgs.length) msgs.push({ role: 'user', content: [{ text: last }] });
