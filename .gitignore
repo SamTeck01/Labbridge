@@ -12,3 +12,6 @@ ad/out/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Local editor/agent config
+.claude/
