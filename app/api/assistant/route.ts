@@ -1,5 +1,6 @@
 import { GoogleGenAI, Type, type FunctionDeclaration, type Content } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
+import { BedrockRuntimeClient, ConverseCommand, type Message, type Tool } from '@aws-sdk/client-bedrock-runtime';
 
 export const dynamic = 'force-dynamic';
 
@@ -74,6 +75,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'messages or event is required' }, { status: 400 });
   }
 
+  // Amazon Bedrock (AWS) as Dr. Curie's brain when AI_PROVIDER=bedrock; Gemini otherwise.
+  if (process.env.AI_PROVIDER === 'bedrock') return bedrockReply(messages, body.event, `[KNOWLEDGE]\n${String(body.knowledge || '').slice(0, 6000)}\n\n[LIVE LAB STATE]\n${String(body.labState || 'unknown').slice(0, 4000)}`);
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
@@ -121,4 +125,39 @@ export async function POST(req: NextRequest) {
     },
   });
   return new Response(stream, { headers: { 'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store' } });
+}
+
+/** Same contract as the Gemini path (NDJSON: {text} then {actions}), served by Amazon Bedrock's Converse API. */
+async function bedrockReply(messages: { role: string; content: string }[], event: string | undefined, context: string) {
+  const region = process.env.AWS_REGION || 'us-east-1';
+  const modelId = process.env.BEDROCK_MODEL_ID || 'amazon.nova-lite-v1:0';
+  const client = new BedrockRuntimeClient({ region });
+  const msgs: Message[] = messages.map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: [{ text: m.content }] }));
+  const last = event ? `${context}\n\n[LAB EVENT - react as lab manager, briefly] ${event}` : `${context}\n\n${messages[messages.length - 1]?.content ?? ''}`;
+  if (event || !msgs.length) msgs.push({ role: 'user', content: [{ text: last }] });
+  else msgs[msgs.length - 1] = { role: 'user', content: [{ text: last }] };
+  // Bedrock needs strictly alternating roles starting with the user
+  while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+  const merged: Message[] = [];
+  for (const m of msgs) {
+    const prev = merged[merged.length - 1];
+    if (prev && prev.role === m.role) prev.content = [...(prev.content ?? []), ...(m.content ?? [])];
+    else merged.push(m);
+  }
+  const toolSpecs: Tool[] = tools.map((t) => ({
+    toolSpec: { name: t.name!, description: t.description, inputSchema: { json: JSON.parse(JSON.stringify(t.parameters ?? { type: 'object', properties: {} }).replace(/"(OBJECT|STRING|BOOLEAN|NUMBER)"/g, (_m, x: string) => `"${x.toLowerCase()}"`)) } },
+  }));
+  try {
+    const out = await client.send(
+      new ConverseCommand({ modelId, system: [{ text: systemInstruction }], messages: merged, inferenceConfig: { maxTokens: 400, temperature: 0.5 }, toolConfig: { tools: toolSpecs } })
+    );
+    const parts = out.output?.message?.content ?? [];
+    const text = parts.map((c) => c.text ?? '').join('').trim();
+    const actions = parts.filter((c) => c.toolUse).map((c) => ({ name: c.toolUse!.name, args: (c.toolUse!.input as Record<string, unknown>) ?? {} }));
+    const lines = (text ? JSON.stringify({ text }) + '\n' : '') + JSON.stringify({ actions }) + '\n';
+    return new Response(lines, { headers: { 'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store' } });
+  } catch (error) {
+    console.error('Bedrock request failed:', error);
+    return new Response(JSON.stringify({ error: 'Dr. Curie could not respond.' }) + '\n', { headers: { 'Content-Type': 'application/x-ndjson' } });
+  }
 }
