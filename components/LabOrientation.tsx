@@ -61,7 +61,7 @@ export default function LabOrientation({ isTouch, libraryOpened, metCurie, onOpe
       body: (
         <>
           She runs this lab: the woman in the white coat in the middle of the room. Walk up to her and she will help you choose a practical.{' '}
-          <button onClick={onOpenLibrary} className="underline text-[#0f5f59]">Or open the list now</button>
+          <button onClick={onOpenLibrary} className="underline text-[#C8F25C]">Or open the list now</button>
         </>
       ),
     },
@@ -97,24 +97,24 @@ export default function LabOrientation({ isTouch, libraryOpened, metCurie, onOpe
       aria-label="Lab orientation"
     >
       <div className="flex items-center gap-2 mb-2">
-        <p className="text-xs font-semibold text-[#0f5f59] flex-1">Your first visit: {tasks.filter((t) => t.done).length}/{tasks.length}</p>
-        <button onClick={close} className="p-1 -m-1 text-[#667085] hover:text-[#1d2939] text-xs flex items-center gap-1" aria-label="Skip orientation">
+        <p className="text-xs font-semibold text-[#C8F25C] flex-1">Your first visit: {tasks.filter((t) => t.done).length}/{tasks.length}</p>
+        <button onClick={close} className="p-1 -m-1 text-[#9AABA4] hover:text-[#EEF2EC] text-xs flex items-center gap-1" aria-label="Skip orientation">
           Skip <X className="w-3.5 h-3.5" />
         </button>
       </div>
       {allDone ? (
         <div className="text-sm">
           <p className="mb-2">You know how the lab works. Every practical follows the same pattern: aim, apparatus and safety, then the steps, your results, and feedback.</p>
-          <button onClick={close} className="w-full min-h-10 rounded-lg bg-[#0f5f59] hover:bg-[#0c4f4a] text-white text-sm font-semibold">Got it</button>
+          <button onClick={close} className="w-full min-h-10 rounded-lg bg-[#C8F25C] hover:bg-[#B5E04A] text-[#0C1513] text-sm font-semibold">Got it</button>
         </div>
       ) : (
         <ol className="space-y-1">
           {tasks.map((t, i) => (
-            <li key={t.title} className={`flex gap-2 text-sm [@media(max-height:500px)]:text-xs ${i === current ? 'text-white' : 'text-[#98a2b3] [@media(max-height:500px)]:hidden'}`}>
-              {t.done ? <CheckCircle2 className="w-4 h-4 text-[#0f5f59] shrink-0 mt-0.5" /> : <Circle className={`w-4 h-4 shrink-0 mt-0.5 ${i === current ? 'text-[#0f5f59]' : ''}`} />}
+            <li key={t.title} className={`flex gap-2 text-sm [@media(max-height:500px)]:text-xs ${i === current ? 'text-white' : 'text-[#6E7F78] [@media(max-height:500px)]:hidden'}`}>
+              {t.done ? <CheckCircle2 className="w-4 h-4 text-[#C8F25C] shrink-0 mt-0.5" /> : <Circle className={`w-4 h-4 shrink-0 mt-0.5 ${i === current ? 'text-[#C8F25C]' : ''}`} />}
               <div>
                 <span className={t.done ? 'line-through' : ''}>{t.title}</span>
-                {i === current && <p className="text-xs text-[#344054] mt-0.5 leading-relaxed [@media(max-height:500px)]:line-clamp-3">{t.body}</p>}
+                {i === current && <p className="text-xs text-[#C9D3CE] mt-0.5 leading-relaxed [@media(max-height:500px)]:line-clamp-3">{t.body}</p>}
               </div>
             </li>
           ))}

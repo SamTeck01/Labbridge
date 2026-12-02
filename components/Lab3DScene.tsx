@@ -93,7 +93,7 @@ const EYE_HEIGHT_SITTING = 1.28;
 
 // Furniture the student can't walk through: [centre x, centre z, half-width x, half-depth z]
 const PLAYER_RADIUS = 0.3;
-const HUD_BTN = 'min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl bg-[#fbfcfa]/95 hover:bg-white border border-[#d0d5dd] shadow-[0_4px_14px_-6px_rgba(16,24,40,0.35)] text-[13px] font-medium text-[#1d2939]';
+const HUD_BTN = 'min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl bg-[#14211E]/95 hover:bg-[#1B2B27] border border-[#26372F] shadow-[0_4px_14px_-6px_rgba(0,0,0,0.6)] text-[13px] font-medium text-[#EEF2EC]';
 /** Practicals that share a table; the first is what the table shows until another is chosen. */
 const TABLES: Station[][] = [['biology', 'osmosis'], ['chemistry', 'rates', 'chroma'], ['physics', 'pendulum']];
 /** Hide the stool right under the student's work position (it would fill the bottom of the view). */
@@ -1817,7 +1817,7 @@ export default function Lab3DScene({
           aria-label={`Dr. Curie says: ${curieSpeech}. Open the chat`}
           className={`absolute ${atWorkbench ? 'top-3 max-w-[min(60vw,520px)] py-2' : 'bottom-24'} [@media(max-height:500px)]:bottom-auto [@media(max-height:500px)]:top-3 [@media(max-height:500px)]:max-w-[42vw] [@media(max-height:500px)]:py-2 left-1/2 -translate-x-1/2 z-40 max-w-[min(92vw,520px)] text-left notebook px-4 py-3 border-l-4 !border-l-[#0f5f59]`}
         >
-          <span className="block text-xs font-semibold text-[#0f5f59] mb-0.5">Dr. Curie</span>
+          <span className="block text-xs font-semibold text-[#C8F25C] mb-0.5">Dr. Curie</span>
           <span className="block text-sm [@media(max-height:500px)]:text-xs leading-snug [@media(max-height:500px)]:line-clamp-3">{curieSpeech}</span>
         </button>
       )}
@@ -1825,7 +1825,7 @@ export default function Lab3DScene({
       {/* At a workbench: no reticle; what's under the pointer is named at the top */}
       {atWorkbench && hoveredAction && (
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none notebook !rounded-full px-3.5 py-1.5 text-xs">
-          <b className="font-semibold">{hoveredAction.label}</b> <span className="text-[#0f5f59]">{hoveredAction.action}</span>
+          <b className="font-semibold">{hoveredAction.label}</b> <span className="text-[#C8F25C]">{hoveredAction.action}</span>
         </div>
       )}
 
@@ -1835,7 +1835,7 @@ export default function Lab3DScene({
           className={`w-2.5 h-2.5 rounded-full border transition-all duration-150 ${
             hoveredAction
               ? 'bg-emerald-400 border-emerald-200 scale-150 shadow-[0_0_14px_#34d399]'
-              : 'bg-white/70 border-slate-900/60 scale-100'
+              : 'bg-[#1B2B27]/70 border-slate-900/60 scale-100'
           }`}
         />
 
@@ -1913,7 +1913,7 @@ export default function Lab3DScene({
         {isSeated && seatedStation === 'biology' && (
           <button
             onClick={() => setIsViewingEyepieces(true)}
-            className="min-h-10 px-4 rounded-xl bg-[#0f5f59] hover:bg-[#0c4f4a] text-white text-[13px] font-medium shadow-[0_4px_14px_-6px_rgba(16,24,40,0.45)] flex items-center gap-2"
+            className="min-h-10 px-4 rounded-xl bg-[#C8F25C] hover:bg-[#B5E04A] text-[#0C1513] text-[13px] font-medium shadow-[0_4px_14px_-6px_rgba(16,24,40,0.45)] flex items-center gap-2"
             title="Look through Eyepieces [F]"
           >
             <Eye className="w-4 h-4" />

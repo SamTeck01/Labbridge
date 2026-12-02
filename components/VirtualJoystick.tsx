@@ -86,8 +86,8 @@ export default function VirtualJoystick({ onMove, className = '' }: VirtualJoyst
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`w-full h-full rounded-full bg-[#fbfcfa]/85 border transition-colors flex items-center justify-center cursor-pointer shadow-[0_6px_18px_-8px_rgba(16,24,40,0.45)] ${
-          isActive ? 'border-[#0f5f59]' : 'border-[#d0d5dd]'
+        className={`w-full h-full rounded-full bg-[#14211E]/85 border transition-colors flex items-center justify-center cursor-pointer shadow-[0_6px_18px_-8px_rgba(16,24,40,0.45)] ${
+          isActive ? 'border-[#C8F25C]' : 'border-[#26372F]'
         }`}
       >
         {/* Direction Crosshair Markings */}
@@ -100,8 +100,8 @@ export default function VirtualJoystick({ onMove, className = '' }: VirtualJoyst
         <div
           className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform ${
             isActive
-              ? 'bg-[#0f5f59] text-white scale-105'
-              : 'bg-white text-[#667085] border border-[#d0d5dd]'
+              ? 'bg-[#C8F25C] text-[#0C1513] scale-105'
+              : 'bg-[#1B2B27] text-[#9AABA4] border border-[#26372F]'
           }`}
           style={{
             transform: `translate(${knobPos.x}px, ${knobPos.y}px)`,

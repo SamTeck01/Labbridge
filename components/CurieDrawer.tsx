@@ -41,16 +41,16 @@ export default function CurieDrawer({ onClose }: { onClose: () => void }) {
       aria-label="Talk to Dr. Curie"
       className="fixed z-[65] right-0 bottom-0 sm:top-3 sm:bottom-3 sm:right-3 w-full sm:w-[380px] h-[70dvh] sm:h-auto notebook rounded-t-2xl sm:rounded-2xl flex flex-col shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]"
     >
-      <header className="flex items-center gap-3 px-4 py-3 border-b border-[#d0d5dd]">
-        <span className="w-8 h-8 rounded-full bg-[#0f5f59] grid place-items-center text-white text-sm font-semibold" aria-hidden>C</span>
+      <header className="flex items-center gap-3 px-4 py-3 border-b border-[#26372F]">
+        <span className="w-8 h-8 rounded-full bg-[#C8F25C] grid place-items-center text-[#0C1513] text-sm font-semibold" aria-hidden>C</span>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold leading-tight">Dr. Curie</p>
-          <p className="text-[11px] text-[#667085] leading-tight">{loading ? 'Thinking…' : 'Lab manager'}</p>
+          <p className="text-[11px] text-[#9AABA4] leading-tight">{loading ? 'Thinking…' : 'Lab manager'}</p>
         </div>
-        <button onClick={() => curie.setVoice(!voiceOn)} className="p-2 rounded-lg text-[#344054] hover:bg-black/5" aria-label={voiceOn ? 'Mute her voice' : 'Turn her voice on'} title={voiceOn ? 'Voice on' : 'Voice off'}>
+        <button onClick={() => curie.setVoice(!voiceOn)} className="p-2 rounded-lg text-[#C9D3CE] hover:bg-black/5" aria-label={voiceOn ? 'Mute her voice' : 'Turn her voice on'} title={voiceOn ? 'Voice on' : 'Voice off'}>
           {voiceOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
         </button>
-        <button onClick={onClose} className="p-2 -mr-1 rounded-lg text-[#667085] hover:text-[#1d2939] hover:bg-black/5" aria-label="Close">
+        <button onClick={onClose} className="p-2 -mr-1 rounded-lg text-[#9AABA4] hover:text-[#EEF2EC] hover:bg-black/5" aria-label="Close">
           <X className="w-5 h-5" />
         </button>
       </header>
@@ -60,7 +60,7 @@ export default function CurieDrawer({ onClose }: { onClose: () => void }) {
           <div key={i} className={m.role === 'user' ? 'flex justify-end' : ''}>
             <p
               className={`max-w-[88%] text-sm leading-relaxed whitespace-pre-wrap px-3 py-2 rounded-2xl ${
-                m.role === 'user' ? 'bg-[#0f5f59] text-white rounded-br-md' : m.isError ? 'bg-[#fdf0ef] text-[#912018]' : 'bg-white rounded-bl-md'
+                m.role === 'user' ? 'bg-[#C8F25C] text-[#0C1513] rounded-br-md' : m.isError ? 'bg-[#F97066]/10 text-[#F97066]' : 'bg-[#1B2B27] rounded-bl-md'
               }`}
             >
               {m.content}
@@ -69,10 +69,10 @@ export default function CurieDrawer({ onClose }: { onClose: () => void }) {
         ))}
       </div>
 
-      <div className="px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 border-t border-[#d0d5dd]">
+      <div className="px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 border-t border-[#26372F]">
         <div className="flex flex-wrap gap-1.5 pb-2">
           {quick.map((q) => (
-            <button key={q} onClick={() => ask(q)} disabled={loading} className="shrink-0 text-xs px-3 min-h-9 rounded-full border border-[#d0d5dd] bg-white hover:bg-[#f2f4f7] disabled:opacity-40">
+            <button key={q} onClick={() => ask(q)} disabled={loading} className="shrink-0 text-xs px-3 min-h-9 rounded-full border border-[#26372F] bg-[#1B2B27] hover:bg-[#1B2B27] disabled:opacity-40">
               {q}
             </button>
           ))}
@@ -89,9 +89,9 @@ export default function CurieDrawer({ onClose }: { onClose: () => void }) {
             onChange={(e) => setText(e.target.value)}
             placeholder="Ask Dr. Curie…"
             maxLength={500}
-            className="flex-1 min-w-0 min-h-11 rounded-xl bg-white border border-[#d0d5dd] px-3 text-base sm:text-sm placeholder:text-[#667085] focus:outline-none focus:border-[#0f5f59]/60"
+            className="flex-1 min-w-0 min-h-11 rounded-xl bg-[#1B2B27] border border-[#26372F] px-3 text-base sm:text-sm placeholder:text-[#9AABA4] focus:outline-none focus:border-[#C8F25C]/60"
           />
-          <button type="submit" disabled={!text.trim() || loading} className="min-h-11 w-11 rounded-xl bg-[#0f5f59] text-white grid place-items-center disabled:opacity-40" aria-label="Send">
+          <button type="submit" disabled={!text.trim() || loading} className="min-h-11 w-11 rounded-xl bg-[#C8F25C] text-[#0C1513] grid place-items-center disabled:opacity-40" aria-label="Send">
             <Send className="w-4 h-4" />
           </button>
         </form>

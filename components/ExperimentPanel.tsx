@@ -76,21 +76,21 @@ export default function ExperimentPanel({
             
             <div>
               <h2 className="notebook-title text-lg">{lastResult.title}</h2>
-              <p className="text-sm text-[#667085]">Practical complete</p>
+              <p className="text-sm text-[#9AABA4]">Practical complete</p>
             </div>
-            <span className="ml-auto text-3xl font-bold tabular-nums">{lastResult.score}<span className="text-base text-[#667085]">/100</span></span>
+            <span className="ml-auto text-3xl font-bold tabular-nums">{lastResult.score}<span className="text-base text-[#9AABA4]">/100</span></span>
           </div>
           <ul className="space-y-2 mb-4">
             {lastResult.breakdown.map((b) => (
               <li key={b.label} className="text-sm">
                 <div className="flex justify-between">
                   <span className="font-medium">{b.label}</span>
-                  <span className="tabular-nums text-[#344054]">{b.points}/{b.max}</span>
+                  <span className="tabular-nums text-[#C9D3CE]">{b.points}/{b.max}</span>
                 </div>
-                <div className="h-1.5 rounded-full bg-[#eaecf0] mt-1 overflow-hidden">
-                  <div className="h-full bg-[#0f5f59]" style={{ width: `${(b.points / b.max) * 100}%` }} />
+                <div className="h-1.5 rounded-full bg-[#26372F] mt-1 overflow-hidden">
+                  <div className="h-full bg-[#C8F25C]" style={{ width: `${(b.points / b.max) * 100}%` }} />
                 </div>
-                <p className="text-xs text-[#667085] mt-1">{b.note}</p>
+                <p className="text-xs text-[#9AABA4] mt-1">{b.note}</p>
               </li>
             ))}
           </ul>
@@ -98,22 +98,22 @@ export default function ExperimentPanel({
             <div className="text-sm mb-4">
               <p className="font-medium mb-1">Your readings</p>
               {lastResult.readings.map((r, i) => (
-                <p key={i} className="text-[#344054] tabular-nums">{r.label}: {r.value} {r.unit}</p>
+                <p key={i} className="text-[#C9D3CE] tabular-nums">{r.label}: {r.value} {r.unit}</p>
               ))}
             </div>
           )}
           {lastResult.mistakes.length > 0 && (
             <div className="text-sm mb-4">
               <p className="font-medium mb-1">What to do differently</p>
-              <ul className="space-y-1 text-xs text-[#344054] list-disc pl-4">
+              <ul className="space-y-1 text-xs text-[#C9D3CE] list-disc pl-4">
                 {lastResult.mistakes.map((m) => <li key={m}>{m}</li>)}
               </ul>
             </div>
           )}
-          <p className="text-xs text-[#667085] mb-4">Dr. Curie is giving you feedback. It appears in her speech bubble and on your phone.</p>
+          <p className="text-xs text-[#9AABA4] mb-4">Dr. Curie is giving you feedback. It appears in her speech bubble and on your phone.</p>
           <div className="flex gap-2">
-            <button onClick={() => experiments.start(lastResult.experimentId)} className="flex-1 py-2 rounded-lg bg-white border border-[#d0d5dd] hover:bg-[#f2f4f7] text-[#1d2939] text-sm">Try again</button>
-            <button onClick={() => experiments.dismissResult()} className="flex-1 py-2 rounded-lg bg-[#0f5f59] hover:bg-[#0c4f4a] text-white text-sm font-medium">Done</button>
+            <button onClick={() => experiments.start(lastResult.experimentId)} className="flex-1 py-2 rounded-lg bg-[#1B2B27] border border-[#26372F] hover:bg-[#26372F] text-[#EEF2EC] text-sm">Try again</button>
+            <button onClick={() => experiments.dismissResult()} className="flex-1 py-2 rounded-lg bg-[#C8F25C] hover:bg-[#B5E04A] text-[#0C1513] text-sm font-medium">Done</button>
           </div>
         </div>
       </div>
@@ -127,30 +127,30 @@ export default function ExperimentPanel({
       <div className={`absolute top-20 [@media(max-height:500px)]:top-16 left-4 z-40 ${compact ? 'w-[min(80vw,280px)] p-3' : 'w-[min(92vw,340px)]'} [@media(max-height:500px)]:w-[260px] [@media(max-height:500px)]:p-3 max-h-[calc(100dvh-12rem)] [@media(max-height:500px)]:max-h-[calc(100dvh-9.5rem)] overflow-y-auto notebook p-4`}>
         <h3 className="notebook-title text-lg leading-snug mb-1">{available.title}</h3>
         {meta && (
-          <p className="text-[11px] text-[#667085] mb-2">
+          <p className="text-[11px] text-[#9AABA4] mb-2">
             {meta.subject} · {meta.difficulty} · about {meta.minutes} min{best !== null ? ` · best ${best}/100` : ''}
           </p>
         )}
-        <p className="text-sm text-[#344054] mb-2 [@media(max-height:500px)]:text-xs [@media(max-height:500px)]:line-clamp-3">{meta?.learn ?? available.objective}</p>
+        <p className="text-sm text-[#C9D3CE] mb-2 [@media(max-height:500px)]:text-xs [@media(max-height:500px)]:line-clamp-3">{meta?.learn ?? available.objective}</p>
         {meta && (
-          <details className="mb-3 text-xs text-[#344054] [@media(max-height:500px)]:hidden">
-            <summary className="cursor-pointer text-[#667085] hover:text-[#1d2939]">Aim, apparatus and skills</summary>
-            <p className="mt-2"><span className="text-[#667085]">Aim: </span>{available.objective}</p>
-            <p className="mt-1.5 text-[#667085]">Apparatus</p>
+          <details className="mb-3 text-xs text-[#C9D3CE] [@media(max-height:500px)]:hidden">
+            <summary className="cursor-pointer text-[#9AABA4] hover:text-[#EEF2EC]">Aim, apparatus and skills</summary>
+            <p className="mt-2"><span className="text-[#9AABA4]">Aim: </span>{available.objective}</p>
+            <p className="mt-1.5 text-[#9AABA4]">Apparatus</p>
             <ul className="list-disc pl-4">{meta.apparatus.map((a) => <li key={a}>{a}</li>)}</ul>
-            <p className="mt-1.5 text-[#667085]">Exam skills you practise</p>
-            <div className="flex flex-wrap gap-1 mt-1">{meta.skills.map((k) => <span key={k} className="px-1.5 py-0.5 rounded bg-white border border-[#d0d5dd]">{SKILL_LABEL[k]}</span>)}</div>
+            <p className="mt-1.5 text-[#9AABA4]">Exam skills you practise</p>
+            <div className="flex flex-wrap gap-1 mt-1">{meta.skills.map((k) => <span key={k} className="px-1.5 py-0.5 rounded bg-[#1B2B27] border border-[#26372F]">{SKILL_LABEL[k]}</span>)}</div>
           </details>
         )}
-        <ul className="text-xs text-[#b42318] mb-3 space-y-0.5 [@media(max-height:500px)]:hidden">
+        <ul className="text-xs text-[#F97066] mb-3 space-y-0.5 [@media(max-height:500px)]:hidden">
           {available.safety.map((s) => <li key={s} className="pl-3 relative before:absolute before:left-0 before:top-[0.55em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#b42318]">{s}</li>)}
         </ul>
         {goggles ? (
           <>
-          <p className="text-xs text-[#0f5f59] mb-2">✓ Goggles on. You’re ready.</p>
+          <p className="text-xs text-[#C8F25C] mb-2">✓ Goggles on. You’re ready.</p>
           <button
             onClick={() => { soundFx.playClick(); experiments.start(available.id); }}
-            className="w-full py-2 rounded-lg bg-[#0f5f59] hover:bg-[#0c4f4a] text-white text-sm font-medium"
+            className="w-full py-2 rounded-lg bg-[#C8F25C] hover:bg-[#B5E04A] text-[#0C1513] text-sm font-medium"
           >
             Start the practical
           </button>
@@ -176,21 +176,21 @@ export default function ExperimentPanel({
     const next = active.steps.find((st) => !run!.completedSteps.includes(st.id));
     return (
       <div className="absolute top-20 [@media(max-height:500px)]:top-16 left-4 z-40 max-w-[min(80vw,300px)] flex items-center gap-2 notebook !rounded-full pl-3 pr-1.5 py-1.5">
-        <FlaskConical className="w-4 h-4 text-[#0f5f59] shrink-0" />
+        <FlaskConical className="w-4 h-4 text-[#C8F25C] shrink-0" />
         <div className="min-w-0">
           <p className="text-xs font-semibold truncate">{active.title}</p>
-          <p className="text-[11px] text-[#667085] truncate">Next: {next?.text ?? 'finish up'}</p>
+          <p className="text-[11px] text-[#9AABA4] truncate">Next: {next?.text ?? 'finish up'}</p>
         </div>
         {onGoTo && (
           <button
             onClick={() => onGoTo(active.station)}
-            className="shrink-0 px-2.5 py-1 rounded-full bg-[#0f5f59] hover:bg-[#0c4f4a] text-white text-xs font-medium"
+            className="shrink-0 px-2.5 py-1 rounded-full bg-[#C8F25C] hover:bg-[#B5E04A] text-[#0C1513] text-xs font-medium"
             title={`Go to the ${STATION_NAME[active.station]}`}
           >
             Continue
           </button>
         )}
-        <button onClick={() => { if (window.confirm('Stop this practical? Your readings so far will be lost.')) experiments.abandon(); }} title="Abandon practical" className="shrink-0 p-1 text-[#667085] hover:text-[#1d2939]">
+        <button onClick={() => { if (window.confirm('Stop this practical? Your readings so far will be lost.')) experiments.abandon(); }} title="Abandon practical" className="shrink-0 p-1 text-[#9AABA4] hover:text-[#EEF2EC]">
           <X className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -274,17 +274,17 @@ export default function ExperimentPanel({
     )}
     <div className={`absolute top-20 [@media(max-height:500px)]:top-16 left-4 z-40 ${compact ? 'w-[min(80vw,280px)] p-3' : 'w-[min(92vw,340px)]'} [@media(max-height:500px)]:w-[260px] [@media(max-height:500px)]:p-3 max-h-[calc(100dvh-12rem)] [@media(max-height:500px)]:max-h-[calc(100dvh-9.5rem)] overflow-y-auto notebook p-4`}>
       <div className="flex items-center gap-2 mb-2">
-        <FlaskConical className="w-4 h-4 text-[#0f5f59]" />
+        <FlaskConical className="w-4 h-4 text-[#C8F25C]" />
         <h3 className="notebook-title text-base leading-snug flex-1">
           {active.title}
-          <span className="ml-1 text-xs font-normal text-[#667085] tabular-nums">
+          <span className="ml-1 text-xs font-normal text-[#9AABA4] tabular-nums">
             {run_.completedSteps.length}/{active.steps.length}
           </span>
-          <span className="block font-sans text-[11px] font-normal text-[#0f5f59]" title="Dr. Curie gives less help as you get better at this practical">
+          <span className="block font-sans text-[11px] font-normal text-[#C8F25C]" title="Dr. Curie gives less help as you get better at this practical">
             {{ guided: 'Guided by Dr. Curie', supported: 'Hints only', independent: 'On your own' }[assistLevel(active.id)]}
           </span>
         </h3>
-        <button onClick={() => { if (window.confirm('Stop this practical? Your readings so far will be lost.')) experiments.abandon(); }} title="Abandon practical" className="text-[#667085] hover:text-[#1d2939]">
+        <button onClick={() => { if (window.confirm('Stop this practical? Your readings so far will be lost.')) experiments.abandon(); }} title="Abandon practical" className="text-[#9AABA4] hover:text-[#EEF2EC]">
           <X className="w-4 h-4" />
         </button>
       </div>
@@ -293,15 +293,15 @@ export default function ExperimentPanel({
           const done = run_.completedSteps.includes(s.id);
           const current = !done && active.steps.find((x) => !run_.completedSteps.includes(x.id))?.id === s.id;
           return (
-            <li key={s.id} className={`flex gap-2 text-sm ${done ? 'text-[#98a2b3]' : current ? 'text-[#1d2939]' : 'text-[#667085]'} ${current ? 'font-medium' : 'text-[13px] [@media(max-height:500px)]:hidden'}`}>
-              {done ? <CheckCircle2 className="w-4 h-4 text-[#0f5f59] shrink-0 mt-0.5" /> : <Circle className={`w-4 h-4 shrink-0 mt-0.5 ${current ? 'text-[#0f5f59]' : ''}`} />}
+            <li key={s.id} className={`flex gap-2 text-sm ${done ? 'text-[#6E7F78]' : current ? 'text-[#EEF2EC]' : 'text-[#9AABA4]'} ${current ? 'font-medium' : 'text-[13px] [@media(max-height:500px)]:hidden'}`}>
+              {done ? <CheckCircle2 className="w-4 h-4 text-[#C8F25C] shrink-0 mt-0.5" /> : <Circle className={`w-4 h-4 shrink-0 mt-0.5 ${current ? 'text-[#C8F25C]' : ''}`} />}
               <span>{s.text}</span>
             </li>
           );
         })}
       </ol>
       {currentWhy && (
-        <p className="flex gap-1.5 text-xs text-[#0b4a6f] bg-[#e8f2f9] border border-[#bcd7ea] rounded-lg px-2 py-1.5 mb-3 [@media(max-height:500px)]:hidden">
+        <p className="flex gap-1.5 text-xs text-[#8CC8EE] bg-[#8CC8EE]/10 border border-[#8CC8EE]/30 rounded-lg px-2 py-1.5 mb-3 [@media(max-height:500px)]:hidden">
           <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
           <span><span className="font-semibold">Why: </span>{currentWhy}</span>
         </p>
@@ -315,15 +315,15 @@ export default function ExperimentPanel({
             return (
               <li key={id} className={`text-xs rounded-lg border px-2 py-1.5 ${kind.tone}`}>
                 <span className="font-semibold">{kind.label}{m && !m.recoverable ? ' · spoils this run' : ''}: </span>
-                <span className="text-[#1d2939]">{m ? m.consequence : msg}</span>
-                {m && <span className="block text-[#344054] mt-0.5">→ {m.fix}</span>}
+                <span className="text-[#EEF2EC]">{m ? m.consequence : msg}</span>
+                {m && <span className="block text-[#C9D3CE] mt-0.5">→ {m.fix}</span>}
               </li>
             );
           })}
         </ul>
       )}
       {run_.readings.length > 0 && (
-        <div className="text-xs text-[#344054] mb-3 tabular-nums">
+        <div className="text-xs text-[#C9D3CE] mb-3 tabular-nums">
           {run_.readings.map((r, i) => <p key={i}>{r.label}: {r.value} {r.unit}</p>)}
         </div>
       )}
@@ -331,22 +331,22 @@ export default function ExperimentPanel({
       {active.readingsNeeded > 0 && (
         <div className="flex gap-2">
           {active.id === 'titration' && (
-            <button onClick={addDrop} className="flex items-center gap-1 px-3 py-2 rounded-lg bg-white border border-[#d0d5dd] hover:bg-[#f2f4f7] text-[#1d2939] text-sm">
+            <button onClick={addDrop} className="flex items-center gap-1 px-3 py-2 rounded-lg bg-[#1B2B27] border border-[#26372F] hover:bg-[#26372F] text-[#EEF2EC] text-sm">
               <Droplet className="w-4 h-4" /> 1 drop
             </button>
           )}
-          <button onClick={record} className="flex-1 py-2 rounded-lg bg-[#0f5f59] hover:bg-[#0c4f4a] text-white text-sm font-medium">
+          <button onClick={record} className="flex-1 py-2 rounded-lg bg-[#C8F25C] hover:bg-[#B5E04A] text-[#0C1513] text-sm font-medium">
             {active.recordLabel}
           </button>
         </div>
       )}
-      {error && <p className="text-xs text-[#b54708] mt-2">{error}</p>}
+      {error && <p className="text-xs text-[#F5B454] mt-2">{error}</p>}
       {active.id === 'titration' && run_.readings.some((x) => x.label === 'Titre') && (
         <div className="flex gap-2 mt-2">
-          <button onClick={() => { soundFx.playClick(); experiments.newTitrationRun(); }} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white border border-[#d0d5dd] hover:bg-[#f2f4f7] text-[#1d2939] text-xs font-medium">
+          <button onClick={() => { soundFx.playClick(); experiments.newTitrationRun(); }} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#1B2B27] border border-[#26372F] hover:bg-[#26372F] text-[#EEF2EC] text-xs font-medium">
             <Repeat className="w-3.5 h-3.5" /> New run
           </button>
-          <button onClick={() => experiments.finishNow()} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white border border-[#d0d5dd] hover:bg-[#f2f4f7] text-[#1d2939] text-xs font-medium">
+          <button onClick={() => experiments.finishNow()} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#1B2B27] border border-[#26372F] hover:bg-[#26372F] text-[#EEF2EC] text-xs font-medium">
             <Flag className="w-3.5 h-3.5" /> Finish with these results
           </button>
         </div>
@@ -360,7 +360,7 @@ export default function ExperimentPanel({
           } else setConfirmRestart(true);
         }}
         onBlur={() => setConfirmRestart(false)}
-        className="mt-3 w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-[#667085] hover:text-[#1d2939] hover:bg-[#eef2f1]"
+        className="mt-3 w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-[#9AABA4] hover:text-[#EEF2EC] hover:bg-[#1B2B27]"
       >
         <RotateCcw className="w-3.5 h-3.5" /> {confirmRestart ? 'Tap again to restart from the beginning' : 'Restart practical'}
       </button>

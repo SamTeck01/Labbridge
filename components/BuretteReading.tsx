@@ -30,9 +30,9 @@ export default function BuretteReading({ actual, title = 'Read the burette', onS
     <div className="fixed inset-0 z-[60] bg-black/45 flex items-center justify-center p-4">
       <div className="notebook p-4 w-full max-w-sm">
         <h3 className="text-sm font-semibold mb-1">{title}</h3>
-        <p className="text-xs text-[#667085] mb-3">Eye level with the meniscus. Read the bottom of the curve, to the nearest 0.05 mL. The scale reads downward from 0.</p>
+        <p className="text-xs text-[#9AABA4] mb-3">Eye level with the meniscus. Read the bottom of the curve, to the nearest 0.05 mL. The scale reads downward from 0.</p>
         <div className="flex gap-4 items-center">
-          <svg width={150} height={H} className="rounded-lg bg-[#eef3f6] shrink-0">
+          <svg width={150} height={H} className="rounded-lg bg-[#1B2B27] shrink-0">
             {/* liquid below the meniscus */}
             <rect x={60} y={level} width={60} height={H - level} fill="#cfe2f5" />
             {/* meniscus: curved bottom at the reading */}
@@ -41,7 +41,7 @@ export default function BuretteReading({ actual, title = 'Read the burette', onS
             {marks}
           </svg>
           <div className="flex-1">
-            <label className="text-xs text-[#667085]">
+            <label className="text-xs text-[#9AABA4]">
               Your reading (mL)
               <input
                 autoFocus
@@ -50,14 +50,14 @@ export default function BuretteReading({ actual, title = 'Read the burette', onS
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && valid && onSubmit(Math.round(value * 100) / 100)}
                 placeholder="e.g. 24.95"
-                className="mt-1 w-full bg-white border border-[#d0d5dd] text-[#1d2939] rounded-lg px-3 py-2 text-lg tabular-nums"
+                className="mt-1 w-full bg-[#1B2B27] border border-[#26372F] text-[#EEF2EC] rounded-lg px-3 py-2 text-lg tabular-nums"
               />
             </label>
             <div className="flex gap-2 mt-3">
-              <button onClick={onCancel} className="px-3 py-2 rounded-lg bg-[#eaecf0] text-sm">
+              <button onClick={onCancel} className="px-3 py-2 rounded-lg bg-[#26372F] text-sm">
                 Cancel
               </button>
-              <button disabled={!valid} onClick={() => onSubmit(Math.round(value * 100) / 100)} className="flex-1 py-2 rounded-lg bg-[#0f5f59] text-white disabled:opacity-40 text-sm font-semibold">
+              <button disabled={!valid} onClick={() => onSubmit(Math.round(value * 100) / 100)} className="flex-1 py-2 rounded-lg bg-[#C8F25C] text-[#0C1513] disabled:opacity-40 text-sm font-semibold">
                 Record
               </button>
             </div>

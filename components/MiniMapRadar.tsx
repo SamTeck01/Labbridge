@@ -129,11 +129,11 @@ export default function MiniMapRadar({
             {/* Viewing Field Cone */}
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-b-[12px] border-b-[#0f5f59]/40" />
             {/* Player Center Dot */}
-            <div className="w-2.5 h-2.5 rounded-full bg-[#0f5f59] border border-white" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#C8F25C] border border-white" />
           </div>
 
           {/* Mini-Map Overlay Hover Label */}
-          <div className="absolute bottom-1 px-1.5 py-0.5 rounded-full bg-white text-[9px] text-[#344054] font-semibold border border-[#d0d5dd] group-hover:scale-105 transition-transform flex items-center gap-1">
+          <div className="absolute bottom-1 px-1.5 py-0.5 rounded-full bg-[#1B2B27] text-[9px] text-[#C9D3CE] font-semibold border border-[#26372F] group-hover:scale-105 transition-transform flex items-center gap-1">
             Map
           </div>
         </button>

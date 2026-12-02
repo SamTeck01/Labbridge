@@ -144,47 +144,47 @@ export default function ScientistPhoneModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#f3f5f4] animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1B2B27] animate-in fade-in duration-200">
       {/* Smartphone Chassis Frame */}
-      <div className="relative w-full max-w-[410px] h-[92vh] max-h-[780px] bg-[#fbfcfa] border-[6px] border-[#d0d5dd] rounded-[44px] shadow-[0_25px_70px_rgba(16,24,40,0.35)] flex flex-col overflow-hidden select-none">
+      <div className="relative w-full max-w-[410px] h-[92vh] max-h-[780px] bg-[#14211E] border-[6px] border-[#26372F] rounded-[44px] shadow-[0_25px_70px_rgba(0,0,0,0.6)] flex flex-col overflow-hidden select-none">
         
         {/* Dynamic Island & Speaker Grill */}
         <div className="absolute top-2 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black px-4 py-1.5 rounded-full shadow-inner border border-white/5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#e7f2f1] " />
-          <span className="text-[10px] font-mono text-[#667085] font-medium tracking-tight">LabOS 4.2</span>
+          <div className="w-2.5 h-2.5 rounded-full bg-[#C8F25C]/10 " />
+          <span className="text-[10px] font-mono text-[#9AABA4] font-medium tracking-tight">LabOS 4.2</span>
           <div className="w-1.5 h-1.5 rounded-full bg-[#667085]" />
         </div>
 
         {/* Top Status Bar */}
-        <div className="w-full pt-3 px-6 pb-2 flex items-center justify-between text-xs text-[#344054] font-medium z-20 bg-[#f3f5f4] border-b border-white/5">
+        <div className="w-full pt-3 px-6 pb-2 flex items-center justify-between text-xs text-[#C9D3CE] font-medium z-20 bg-[#1B2B27] border-b border-white/5">
           <span className="font-semibold text-xs tracking-wider">{timeStr}</span>
-          <div className="flex items-center gap-2 text-[#667085] text-xs">
-            <Signal className="w-3.5 h-3.5 text-[#0f5f59]" />
-            <Wifi className="w-3.5 h-3.5 text-[#0f5f59]" />
+          <div className="flex items-center gap-2 text-[#9AABA4] text-xs">
+            <Signal className="w-3.5 h-3.5 text-[#C8F25C]" />
+            <Wifi className="w-3.5 h-3.5 text-[#C8F25C]" />
             <div className="flex items-center gap-1">
               <span className="text-[10px]">98%</span>
-              <Battery className="w-4 h-4 text-[#0f5f59] fill-[#0f5f59]" />
+              <Battery className="w-4 h-4 text-[#C8F25C] fill-[#C8F25C]" />
             </div>
           </div>
         </div>
 
         {/* Phone Content Screen */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#fbfcfa] text-[#1d2939] flex flex-col custom-scrollbar">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#14211E] text-[#EEF2EC] flex flex-col custom-scrollbar">
           
           {/* VIEW: HOME */}
           {activeTab === 'home' && (
             <div className="p-5 flex flex-col gap-4 animate-in fade-in duration-150">
               {/* Welcome Widget */}
-              <div className="bg-[#fbfcfa] p-4 rounded-3xl border border-[#b7d6d3] shadow-lg relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-28 h-28 bg-[#e7f2f1] rounded-full blur-2xl pointer-events-none" />
+              <div className="bg-[#14211E] p-4 rounded-3xl border border-[#C8F25C]/30 shadow-lg relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-28 h-28 bg-[#C8F25C]/10 rounded-full blur-2xl pointer-events-none" />
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-bold text-[#0f5f59] flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-[#C8F25C] flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" /> Lab phone
                   </span>
                   
                 </div>
-                <h3 className="text-base font-bold text-[#1d2939] mb-1">Your lab tools</h3>
-                <p className="text-xs text-[#344054]">
+                <h3 className="text-base font-bold text-[#EEF2EC] mb-1">Your lab tools</h3>
+                <p className="text-xs text-[#C9D3CE]">
                   {isSeated && seatedStation
                     ? `Currently operating the ${seatedStation.toUpperCase()} workstation.`
                     : 'Calculator, notes, protocols, and quick travel between benches.'}
@@ -196,13 +196,13 @@ export default function ScientistPhoneModal({
                     soundFx.playClick();
                     setActiveTab('ai');
                   }}
-                  className="mt-3 w-full py-2 px-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs text-[#1d2939] flex items-center justify-between transition-all"
+                  className="mt-3 w-full py-2 px-3 rounded-2xl bg-[#1B2B27]/10 hover:bg-[#1B2B27]/15 border border-white/10 text-xs text-[#EEF2EC] flex items-center justify-between transition-all"
                 >
                   <span className="flex items-center gap-2">
-                    <Bot className="w-3.5 h-3.5 text-[#4a1fb8]" />
+                    <Bot className="w-3.5 h-3.5 text-[#C4B5FD]" />
                     Ask Dr. Curie a question...
                   </span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[#667085]" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[#9AABA4]" />
                 </button>
               </div>
 
@@ -214,12 +214,12 @@ export default function ScientistPhoneModal({
                     soundFx.playClick();
                     setActiveTab('ai');
                   }}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-white hover:bg-white border border-[#d6ccf5] transition-all shadow-md group"
+                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#1B2B27] hover:bg-[#1B2B27] border border-[#C4B5FD]/30 transition-all shadow-md group"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-[#fbfcfa] flex items-center justify-center text-[#1d2939] shadow-lg group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-[#14211E] flex items-center justify-center text-[#EEF2EC] shadow-lg group-hover:scale-105 transition-transform">
                     <Bot className="w-6 h-6" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#1d2939]">Dr. Curie AI</span>
+                  <span className="text-[11px] font-semibold text-[#EEF2EC]">Dr. Curie AI</span>
                 </button>
 
                 {/* App 2: Teleport Jump */}
@@ -228,12 +228,12 @@ export default function ScientistPhoneModal({
                     soundFx.playClick();
                     setActiveTab('teleport');
                   }}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#e7f2f1] hover:bg-[#d9ebe9] border border-[#b7d6d3] transition-all shadow-md group"
+                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#C8F25C]/10 hover:bg-[#C8F25C]/15 border border-[#C8F25C]/30 transition-all shadow-md group"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-[#fbfcfa] flex items-center justify-center text-[#1d2939] shadow-lg group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-[#14211E] flex items-center justify-center text-[#EEF2EC] shadow-lg group-hover:scale-105 transition-transform">
                     <Compass className="w-6 h-6" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#0f5f59]">Jump Bench</span>
+                  <span className="text-[11px] font-semibold text-[#C8F25C]">Jump Bench</span>
                 </button>
 
                 {/* App 3: Notebook Snapshots */}
@@ -242,17 +242,17 @@ export default function ScientistPhoneModal({
                     soundFx.playClick();
                     setActiveTab('notebook');
                   }}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#eef6fb] hover:bg-white border border-[#bcd7ea] transition-all shadow-md group"
+                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#8CC8EE]/10 hover:bg-[#1B2B27] border border-[#8CC8EE]/30 transition-all shadow-md group"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-[#fbfcfa] flex items-center justify-center text-[#1d2939] shadow-lg group-hover:scale-105 transition-transform relative">
+                  <div className="w-11 h-11 rounded-2xl bg-[#14211E] flex items-center justify-center text-[#EEF2EC] shadow-lg group-hover:scale-105 transition-transform relative">
                     <BookOpen className="w-6 h-6" />
                     {snapshots.length > 0 && (
-                      <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-[9px] font-bold flex items-center justify-center text-[#1d2939]">
+                      <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-[9px] font-bold flex items-center justify-center text-[#EEF2EC]">
                         {snapshots.length}
                       </span>
                     )}
                   </div>
-                  <span className="text-[11px] font-semibold text-[#1d2939]">Lab Notebook</span>
+                  <span className="text-[11px] font-semibold text-[#EEF2EC]">Lab Notebook</span>
                 </button>
 
                 {/* App 4: Protocols */}
@@ -261,12 +261,12 @@ export default function ScientistPhoneModal({
                     soundFx.playClick();
                     setActiveTab('protocols');
                   }}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#fef6ec] hover:bg-white border border-[#f6d3a8] transition-all shadow-md group"
+                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#F5B454]/10 hover:bg-[#1B2B27] border border-[#F5B454]/30 transition-all shadow-md group"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-[#fbfcfa] flex items-center justify-center text-[#1d2939] shadow-lg group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-[#14211E] flex items-center justify-center text-[#EEF2EC] shadow-lg group-hover:scale-105 transition-transform">
                     <FileText className="w-6 h-6" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#1d2939]">Protocols</span>
+                  <span className="text-[11px] font-semibold text-[#EEF2EC]">Protocols</span>
                 </button>
 
                 {/* App 5: Calculator */}
@@ -275,12 +275,12 @@ export default function ScientistPhoneModal({
                     soundFx.playClick();
                     setActiveTab('calculator');
                   }}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#e7f2f1] hover:bg-[#f2f4f7] border border-[#b7d6d3] transition-all shadow-md group"
+                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#C8F25C]/10 hover:bg-[#1B2B27] border border-[#C8F25C]/30 transition-all shadow-md group"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-[#fbfcfa] flex items-center justify-center text-[#1d2939] shadow-lg group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-[#14211E] flex items-center justify-center text-[#EEF2EC] shadow-lg group-hover:scale-105 transition-transform">
                     <Calculator className="w-6 h-6" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#1d2939]">Calculator</span>
+                  <span className="text-[11px] font-semibold text-[#EEF2EC]">Calculator</span>
                 </button>
 
                 {/* App 6: Settings */}
@@ -289,18 +289,18 @@ export default function ScientistPhoneModal({
                     soundFx.playClick();
                     setActiveTab('settings');
                   }}
-                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-white hover:bg-white border border-[#d0d5dd] transition-all shadow-md group"
+                  className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#1B2B27] hover:bg-[#1B2B27] border border-[#26372F] transition-all shadow-md group"
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-[#fbfcfa] flex items-center justify-center text-[#1d2939] shadow-lg group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-[#14211E] flex items-center justify-center text-[#EEF2EC] shadow-lg group-hover:scale-105 transition-transform">
                     <Settings className="w-6 h-6" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#1d2939]">Settings</span>
+                  <span className="text-[11px] font-semibold text-[#EEF2EC]">Settings</span>
                 </button>
               </div>
 
               {/* Station Quick Launcher */}
-              <div className="bg-[#fbfcfa] p-3.5 rounded-3xl border border-[#d0d5dd] flex flex-col gap-2">
-                <span className="text-[11px] font-bold text-[#667085]">
+              <div className="bg-[#14211E] p-3.5 rounded-3xl border border-[#26372F] flex flex-col gap-2">
+                <span className="text-[11px] font-bold text-[#9AABA4]">
                   Go to a bench
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -309,12 +309,12 @@ export default function ScientistPhoneModal({
                       onTeleport('biology');
                       onClose();
                     }}
-                    className="p-2.5 rounded-2xl bg-[#e7f2f1] hover:bg-[#d9ebe9] border border-[#b7d6d3] flex items-center gap-2 text-left transition-all"
+                    className="p-2.5 rounded-2xl bg-[#C8F25C]/10 hover:bg-[#C8F25C]/15 border border-[#C8F25C]/30 flex items-center gap-2 text-left transition-all"
                   >
-                    <Eye className="w-4 h-4 text-[#0f5f59]" />
+                    <Eye className="w-4 h-4 text-[#C8F25C]" />
                     <div>
-                      <span className="text-xs font-bold text-[#1d2939] block">Microscopy</span>
-                      <span className="text-[10px] text-[#0f5f59]">Biology Table</span>
+                      <span className="text-xs font-bold text-[#EEF2EC] block">Microscopy</span>
+                      <span className="text-[10px] text-[#C8F25C]">Biology Table</span>
                     </div>
                   </button>
 
@@ -323,12 +323,12 @@ export default function ScientistPhoneModal({
                       onTeleport('chemistry');
                       onClose();
                     }}
-                    className="p-2.5 rounded-2xl bg-[#f4f1fd] hover:bg-white border border-[#d6ccf5] flex items-center gap-2 text-left transition-all"
+                    className="p-2.5 rounded-2xl bg-[#C4B5FD]/10 hover:bg-[#1B2B27] border border-[#C4B5FD]/30 flex items-center gap-2 text-left transition-all"
                   >
-                    <FlaskConical className="w-4 h-4 text-[#4a1fb8]" />
+                    <FlaskConical className="w-4 h-4 text-[#C4B5FD]" />
                     <div>
-                      <span className="text-xs font-bold text-[#1d2939] block">Titration</span>
-                      <span className="text-[10px] text-[#4a1fb8]">Chemistry Table</span>
+                      <span className="text-xs font-bold text-[#EEF2EC] block">Titration</span>
+                      <span className="text-[10px] text-[#C4B5FD]">Chemistry Table</span>
                     </div>
                   </button>
 
@@ -337,12 +337,12 @@ export default function ScientistPhoneModal({
                       onTeleport('physics');
                       onClose();
                     }}
-                    className="p-2.5 rounded-2xl bg-[#fef6ec] hover:bg-white border border-[#f6d3a8] flex items-center gap-2 text-left transition-all"
+                    className="p-2.5 rounded-2xl bg-[#F5B454]/10 hover:bg-[#1B2B27] border border-[#F5B454]/30 flex items-center gap-2 text-left transition-all"
                   >
-                    <Zap className="w-4 h-4 text-[#b54708]" />
+                    <Zap className="w-4 h-4 text-[#F5B454]" />
                     <div>
-                      <span className="text-xs font-bold text-[#1d2939] block">Circuits</span>
-                      <span className="text-[10px] text-[#b54708]">Physics Table</span>
+                      <span className="text-xs font-bold text-[#EEF2EC] block">Circuits</span>
+                      <span className="text-[10px] text-[#F5B454]">Physics Table</span>
                     </div>
                   </button>
 
@@ -351,12 +351,12 @@ export default function ScientistPhoneModal({
                       onTeleport('research');
                       onClose();
                     }}
-                    className="p-2.5 rounded-2xl bg-[#eef6fb] hover:bg-white border border-[#bcd7ea] flex items-center gap-2 text-left transition-all"
+                    className="p-2.5 rounded-2xl bg-[#8CC8EE]/10 hover:bg-[#1B2B27] border border-[#8CC8EE]/30 flex items-center gap-2 text-left transition-all"
                   >
-                    <Scale className="w-4 h-4 text-[#0b4a6f]" />
+                    <Scale className="w-4 h-4 text-[#8CC8EE]" />
                     <div>
-                      <span className="text-xs font-bold text-[#1d2939] block">Analytical</span>
-                      <span className="text-[10px] text-[#0b4a6f]">Balance & Spin</span>
+                      <span className="text-xs font-bold text-[#EEF2EC] block">Analytical</span>
+                      <span className="text-[10px] text-[#8CC8EE]">Balance & Spin</span>
                     </div>
                   </button>
 
@@ -367,10 +367,10 @@ export default function ScientistPhoneModal({
                     }}
                     className="p-2.5 rounded-2xl bg-rose-950/30 hover:bg-rose-900/50 border border-rose-500/30 flex items-center gap-2 text-left transition-all"
                   >
-                    <FlaskConical className="w-4 h-4 text-[#b42318]" />
+                    <FlaskConical className="w-4 h-4 text-[#F97066]" />
                     <div>
-                      <span className="text-xs font-bold text-[#1d2939] block">Flame test</span>
-                      <span className="text-[10px] text-[#b42318]">Fume hood</span>
+                      <span className="text-xs font-bold text-[#EEF2EC] block">Flame test</span>
+                      <span className="text-[10px] text-[#F97066]">Fume hood</span>
                     </div>
                   </button>
                   {([['pendulum', 'Pendulum', 'Measure g'], ['rates', 'Rates', 'Disappearing cross'], ['osmosis', 'Osmosis', 'Potato strips'], ['chroma', 'Chromatography', 'Ink dyes']] as const).map(([id, name, sub]) => (
@@ -380,11 +380,11 @@ export default function ScientistPhoneModal({
                         onTeleport(id);
                         onClose();
                       }}
-                      className="p-2.5 rounded-2xl bg-white hover:bg-[#eaecf0] border border-[#d0d5dd] flex items-center gap-2 text-left transition-all"
+                      className="p-2.5 rounded-2xl bg-[#1B2B27] hover:bg-[#26372F] border border-[#26372F] flex items-center gap-2 text-left transition-all"
                     >
                       <div>
-                        <span className="text-xs font-bold text-[#1d2939] block">{name}</span>
-                        <span className="text-[10px] text-[#344054]">{sub}</span>
+                        <span className="text-xs font-bold text-[#EEF2EC] block">{name}</span>
+                        <span className="text-[10px] text-[#C9D3CE]">{sub}</span>
                       </div>
                     </button>
                   ))}
@@ -397,15 +397,15 @@ export default function ScientistPhoneModal({
           {activeTab === 'ai' && (
             <div className="flex-1 flex flex-col p-4 animate-in fade-in duration-150 h-full">
               {/* Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#d6ccf5] mb-3">
+              <div className="flex items-center justify-between pb-3 border-b border-[#C4B5FD]/30 mb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-[#0f5f59] flex items-center justify-center text-white shadow-md">
+                  <div className="w-8 h-8 rounded-xl bg-[#C8F25C] flex items-center justify-center text-[#0C1513] shadow-md">
                     <Bot className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-[#1d2939]">Dr. Curie AI</h3>
-                    <span className="text-[10px] text-[#0f5f59] font-mono flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0f5f59] animate-ping" /> Online • Gemini 2.5
+                    <h3 className="text-xs font-bold text-[#EEF2EC]">Dr. Curie AI</h3>
+                    <span className="text-[10px] text-[#C8F25C] font-mono flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C8F25C] animate-ping" /> Online • Gemini 2.5
                     </span>
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export default function ScientistPhoneModal({
                     soundFx.playClick();
                     curie.clear();
                   }}
-                  className="p-1.5 rounded-lg bg-white text-[#667085] hover:text-[#1d2939] text-xs"
+                  className="p-1.5 rounded-lg bg-[#1B2B27] text-[#9AABA4] hover:text-[#EEF2EC] text-xs"
                   title="Clear Chat"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -431,17 +431,17 @@ export default function ScientistPhoneModal({
                     <div
                       className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                         msg.role === 'user'
-                          ? 'bg-[#0f5f59] text-white rounded-br-none shadow-md'
-                          : 'bg-white text-[#1d2939] rounded-bl-none border border-[#d0d5dd] shadow-md'
+                          ? 'bg-[#C8F25C] text-[#0C1513] rounded-br-none shadow-md'
+                          : 'bg-[#1B2B27] text-[#EEF2EC] rounded-bl-none border border-[#26372F] shadow-md'
                       }`}
                     >
                       {msg.content}
                     </div>
-                    <span className="text-[9px] text-[#98a2b3] mt-1 px-1">{msg.timestamp}</span>
+                    <span className="text-[9px] text-[#6E7F78] mt-1 px-1">{msg.timestamp}</span>
                   </div>
                 ))}
                 {isAILoading && (
-                  <div className="flex items-center gap-2 p-2 rounded-xl bg-white border border-[#d6ccf5] text-[#4a1fb8] text-xs w-fit">
+                  <div className="flex items-center gap-2 p-2 rounded-xl bg-[#1B2B27] border border-[#C4B5FD]/30 text-[#C4B5FD] text-xs w-fit">
                     <Sparkles className="w-3.5 h-3.5 animate-spin" />
                     <span>Analyzing laboratory telemetry...</span>
                   </div>
@@ -460,7 +460,7 @@ export default function ScientistPhoneModal({
                   <button
                     key={idx}
                     onClick={() => handleSendAIMessage(prompt)}
-                    className="whitespace-nowrap px-2.5 py-1 rounded-full bg-white hover:bg-white border border-[#d0d5dd] text-[10px] text-[#344054] transition-all flex-shrink-0"
+                    className="whitespace-nowrap px-2.5 py-1 rounded-full bg-[#1B2B27] hover:bg-[#1B2B27] border border-[#26372F] text-[10px] text-[#C9D3CE] transition-all flex-shrink-0"
                   >
                     {prompt}
                   </button>
@@ -473,19 +473,19 @@ export default function ScientistPhoneModal({
                   e.preventDefault();
                   handleSendAIMessage(inputVal);
                 }}
-                className="pt-2 flex items-center gap-2 border-t border-[#d0d5dd]"
+                className="pt-2 flex items-center gap-2 border-t border-[#26372F]"
               >
                 <input
                   type="text"
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
                   placeholder="Ask a scientific question..."
-                  className="flex-1 bg-white border border-[#d0d5dd] rounded-2xl px-3 py-2 text-xs text-[#1d2939] placeholder-[#98a2b3] focus:outline-none focus:border-indigo-500"
+                  className="flex-1 bg-[#1B2B27] border border-[#26372F] rounded-2xl px-3 py-2 text-xs text-[#EEF2EC] placeholder-[#98a2b3] focus:outline-none focus:border-indigo-500"
                 />
                 <button
                   type="submit"
                   disabled={!inputVal.trim() || isAILoading}
-                  className="p-2 rounded-2xl bg-[#0f5f59] hover:bg-indigo-500 disabled:opacity-50 text-white shadow-md transition-all"
+                  className="p-2 rounded-2xl bg-[#C8F25C] hover:bg-[#B5E04A] disabled:opacity-50 text-[#0C1513] shadow-md transition-all"
                 >
                   <Send className="w-4 h-4" />
                 </button>
@@ -498,23 +498,23 @@ export default function ScientistPhoneModal({
             <div className="p-4 flex flex-col gap-3 animate-in fade-in duration-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold text-[#1d2939]">Workstation Navigator</h3>
-                  <p className="text-[11px] text-[#667085]">Instantly teleport and sit at any lab apparatus.</p>
+                  <h3 className="text-xs font-bold text-[#EEF2EC]">Workstation Navigator</h3>
+                  <p className="text-[11px] text-[#9AABA4]">Instantly teleport and sit at any lab apparatus.</p>
                 </div>
-                <Compass className="w-5 h-5 text-[#0f5f59]" />
+                <Compass className="w-5 h-5 text-[#C8F25C]" />
               </div>
 
               <div className="flex flex-col gap-2.5 mt-1">
                 {/* Station 1: Biology / Microscope */}
-                <div className="p-3.5 rounded-3xl bg-[#e7f2f1] border border-[#b7d6d3] flex flex-col gap-2">
+                <div className="p-3.5 rounded-3xl bg-[#C8F25C]/10 border border-[#C8F25C]/30 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-2xl bg-[#e7f2f1] border border-[#b7d6d3] flex items-center justify-center text-[#0f5f59]">
+                      <div className="w-9 h-9 rounded-2xl bg-[#C8F25C]/10 border border-[#C8F25C]/30 flex items-center justify-center text-[#C8F25C]">
                         <Eye className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-[#1d2939]">Microscopy Bench</h4>
-                        <span className="text-[10px] text-[#0f5f59]">Compound Microscope (4x-100x)</span>
+                        <h4 className="text-xs font-bold text-[#EEF2EC]">Microscopy Bench</h4>
+                        <span className="text-[10px] text-[#C8F25C]">Compound Microscope (4x-100x)</span>
                       </div>
                     </div>
                     <button
@@ -522,26 +522,26 @@ export default function ScientistPhoneModal({
                         onTeleport('biology');
                         onClose();
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-[#0f5f59] hover:bg-[#0f5f59] text-white font-bold text-xs shadow-md transition-all"
+                      className="px-3 py-1.5 rounded-xl bg-[#C8F25C] hover:bg-[#C8F25C] text-[#0C1513] font-bold text-xs shadow-md transition-all"
                     >
                       Jump Now
                     </button>
                   </div>
-                  <p className="text-[10px] text-[#344054]">
+                  <p className="text-[10px] text-[#C9D3CE]">
                     Observe cellular specimens, adjust coarse/fine micrometer focus, and toggle immersion oil.
                   </p>
                 </div>
 
                 {/* Station 2: Chemistry / Titration */}
-                <div className="p-3.5 rounded-3xl bg-[#f4f1fd] border border-[#d6ccf5] flex flex-col gap-2">
+                <div className="p-3.5 rounded-3xl bg-[#C4B5FD]/10 border border-[#C4B5FD]/30 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-2xl bg-white border border-[#d6ccf5] flex items-center justify-center text-[#4a1fb8]">
+                      <div className="w-9 h-9 rounded-2xl bg-[#1B2B27] border border-[#C4B5FD]/30 flex items-center justify-center text-[#C4B5FD]">
                         <FlaskConical className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-[#1d2939]">Titration Station</h4>
-                        <span className="text-[10px] text-[#4a1fb8]">Burette, Stirrer & pH Meter</span>
+                        <h4 className="text-xs font-bold text-[#EEF2EC]">Titration Station</h4>
+                        <span className="text-[10px] text-[#C4B5FD]">Burette, Stirrer & pH Meter</span>
                       </div>
                     </div>
                     <button
@@ -549,26 +549,26 @@ export default function ScientistPhoneModal({
                         onTeleport('chemistry');
                         onClose();
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-[#1d2939] font-bold text-xs shadow-md transition-all"
+                      className="px-3 py-1.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-[#EEF2EC] font-bold text-xs shadow-md transition-all"
                     >
                       Jump Now
                     </button>
                   </div>
-                  <p className="text-[10px] text-[#344054]">
+                  <p className="text-[10px] text-[#C9D3CE]">
                     Conduct acid-base titration, adjust PTFE stopcock drip rate, and record pH equivalence.
                   </p>
                 </div>
 
                 {/* Station 3: Physics / Circuitry */}
-                <div className="p-3.5 rounded-3xl bg-[#fef6ec] border border-[#f6d3a8] flex flex-col gap-2">
+                <div className="p-3.5 rounded-3xl bg-[#F5B454]/10 border border-[#F5B454]/30 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-2xl bg-white border border-[#f6d3a8] flex items-center justify-center text-[#b54708]">
+                      <div className="w-9 h-9 rounded-2xl bg-[#1B2B27] border border-[#F5B454]/30 flex items-center justify-center text-[#F5B454]">
                         <Zap className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-[#1d2939]">Circuitry &amp; Ohm&apos;s Bench</h4>
-                        <span className="text-[10px] text-[#b54708]">Knife Switch, Potentiometer & Bulb</span>
+                        <h4 className="text-xs font-bold text-[#EEF2EC]">Circuitry &amp; Ohm&apos;s Bench</h4>
+                        <span className="text-[10px] text-[#F5B454]">Knife Switch, Potentiometer & Bulb</span>
                       </div>
                     </div>
                     <button
@@ -581,21 +581,21 @@ export default function ScientistPhoneModal({
                       Jump Now
                     </button>
                   </div>
-                  <p className="text-[10px] text-[#344054]">
+                  <p className="text-[10px] text-[#C9D3CE]">
                     Toggle high-voltage brass knife switch, dial wirewound rheostat, and monitor current & luminescence.
                   </p>
                 </div>
 
                 {/* Station 4: Analytical Research */}
-                <div className="p-3.5 rounded-3xl bg-[#eef6fb] border border-[#bcd7ea] flex flex-col gap-2">
+                <div className="p-3.5 rounded-3xl bg-[#8CC8EE]/10 border border-[#8CC8EE]/30 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-2xl bg-white border border-[#bcd7ea] flex items-center justify-center text-[#0b4a6f]">
+                      <div className="w-9 h-9 rounded-2xl bg-[#1B2B27] border border-[#8CC8EE]/30 flex items-center justify-center text-[#8CC8EE]">
                         <Scale className="w-5 h-5" />
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-[#1d2939]">Analytical Science Table</h4>
-                        <span className="text-[10px] text-[#0b4a6f]">Analytical Balance & Centrifuge</span>
+                        <h4 className="text-xs font-bold text-[#EEF2EC]">Analytical Science Table</h4>
+                        <span className="text-[10px] text-[#8CC8EE]">Analytical Balance & Centrifuge</span>
                       </div>
                     </div>
                     <button
@@ -603,12 +603,12 @@ export default function ScientistPhoneModal({
                         onTeleport('research');
                         onClose();
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#1d2939] font-bold text-xs shadow-md transition-all"
+                      className="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#EEF2EC] font-bold text-xs shadow-md transition-all"
                     >
                       Jump Now
                     </button>
                   </div>
-                  <p className="text-[10px] text-[#344054]">
+                  <p className="text-[10px] text-[#C9D3CE]">
                     Slide glass draft shields, tare 0.0001g balance, and spin microcentrifuge tubes at 14,000 RPM.
                   </p>
                 </div>
@@ -619,7 +619,7 @@ export default function ScientistPhoneModal({
                     onTeleport('center');
                     onClose();
                   }}
-                  className="w-full py-2.5 px-3 rounded-2xl bg-white hover:bg-[#eaecf0] border border-[#d0d5dd] text-xs font-bold text-[#1d2939] flex items-center justify-center gap-2 transition-all mt-1"
+                  className="w-full py-2.5 px-3 rounded-2xl bg-[#1B2B27] hover:bg-[#26372F] border border-[#26372F] text-xs font-bold text-[#EEF2EC] flex items-center justify-center gap-2 transition-all mt-1"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Stand at Lab Center Foyer
@@ -633,24 +633,24 @@ export default function ScientistPhoneModal({
             <div className="p-4 flex flex-col gap-3 animate-in fade-in duration-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold text-[#1d2939]">Electronic Lab Notebook</h3>
-                  <span className="text-[10px] text-[#667085]">
+                  <h3 className="text-xs font-bold text-[#EEF2EC]">Electronic Lab Notebook</h3>
+                  <span className="text-[10px] text-[#9AABA4]">
                     {snapshots.length} microscope snapshot{snapshots.length === 1 ? '' : 's'} recorded
                   </span>
                 </div>
-                <BookOpen className="w-5 h-5 text-[#0b4a6f]" />
+                <BookOpen className="w-5 h-5 text-[#8CC8EE]" />
               </div>
 
               {snapshots.length === 0 ? (
-                <div className="p-6 rounded-3xl bg-[#fbfcfa] border border-[#d0d5dd] flex flex-col items-center justify-center text-center gap-3 mt-4">
-                  <Eye className="w-8 h-8 text-[#98a2b3]" />
-                  <p className="text-xs text-[#667085]">No microscope observations captured yet.</p>
+                <div className="p-6 rounded-3xl bg-[#14211E] border border-[#26372F] flex flex-col items-center justify-center text-center gap-3 mt-4">
+                  <Eye className="w-8 h-8 text-[#6E7F78]" />
+                  <p className="text-xs text-[#9AABA4]">No microscope observations captured yet.</p>
                   <button
                     onClick={() => {
                       onTeleport('biology');
                       onClose();
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-[#0f5f59] text-white text-xs font-bold shadow transition-all"
+                    className="px-3 py-1.5 rounded-xl bg-[#C8F25C] text-[#0C1513] text-xs font-bold shadow transition-all"
                   >
                     Go to Microscope & Capture
                   </button>
@@ -660,14 +660,14 @@ export default function ScientistPhoneModal({
                   {snapshots.map((snap, i) => (
                     <div
                       key={i}
-                      className="p-3 rounded-2xl bg-[#fbfcfa] border border-[#d0d5dd] shadow-md flex flex-col gap-2"
+                      className="p-3 rounded-2xl bg-[#14211E] border border-[#26372F] shadow-md flex flex-col gap-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#1d2939]">{snap.title}</span>
-                        <span className="text-[10px] text-[#667085]">{snap.timestamp}</span>
+                        <span className="text-xs font-bold text-[#EEF2EC]">{snap.title}</span>
+                        <span className="text-[10px] text-[#9AABA4]">{snap.timestamp}</span>
                       </div>
                       {snap.imageUrl && (
-                        <div className="w-full h-32 rounded-xl bg-black overflow-hidden relative border border-[#d0d5dd]">
+                        <div className="w-full h-32 rounded-xl bg-black overflow-hidden relative border border-[#26372F]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={snap.imageUrl}
@@ -676,7 +676,7 @@ export default function ScientistPhoneModal({
                           />
                         </div>
                       )}
-                      {snap.notes && <p className="text-[11px] text-[#344054] italic">{snap.notes}</p>}
+                      {snap.notes && <p className="text-[11px] text-[#C9D3CE] italic">{snap.notes}</p>}
                     </div>
                   ))}
                 </div>
@@ -689,14 +689,14 @@ export default function ScientistPhoneModal({
             <div className="p-4 flex flex-col gap-3 animate-in fade-in duration-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold text-[#1d2939]">Standard Operating Procedures</h3>
-                  <p className="text-[10px] text-[#667085]">Interactive step-by-step experiment protocols</p>
+                  <h3 className="text-xs font-bold text-[#EEF2EC]">Standard Operating Procedures</h3>
+                  <p className="text-[10px] text-[#9AABA4]">Interactive step-by-step experiment protocols</p>
                 </div>
-                <FileText className="w-5 h-5 text-[#b54708]" />
+                <FileText className="w-5 h-5 text-[#F5B454]" />
               </div>
 
               {/* Protocol Selector Tabs */}
-              <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#f3f5f4] border border-[#d0d5dd]">
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#1B2B27] border border-[#26372F]">
                 {(['micro', 'titration', 'circuits', 'analytical'] as const).map((p) => (
                   <button
                     key={p}
@@ -707,7 +707,7 @@ export default function ScientistPhoneModal({
                     className={`py-1.5 rounded-xl text-[10px] font-bold uppercase transition-all ${
                       selectedProtocol === p
                         ? 'bg-[#b54708] text-white shadow'
-                        : 'text-[#667085] hover:text-[#1d2939]'
+                        : 'text-[#9AABA4] hover:text-[#EEF2EC]'
                     }`}
                   >
                     {p}
@@ -718,7 +718,7 @@ export default function ScientistPhoneModal({
               {/* Protocol Content */}
               {selectedProtocol === 'micro' && (
                 <div className="flex flex-col gap-2.5">
-                  <h4 className="text-xs font-bold text-[#b54708]">Specimen Cellular Observation</h4>
+                  <h4 className="text-xs font-bold text-[#F5B454]">Specimen Cellular Observation</h4>
                   {[
                     { id: 'm1', text: 'Place glass slide on mechanical stage clips' },
                     { id: 'm2', text: 'Start with 4x Scanning objective and lower stage' },
@@ -730,16 +730,16 @@ export default function ScientistPhoneModal({
                     <button
                       key={st.id}
                       onClick={() => toggleStep(st.id)}
-                      className="p-2.5 rounded-2xl bg-[#fbfcfa] border border-[#d0d5dd] flex items-center gap-2.5 text-left transition-all hover:bg-white"
+                      className="p-2.5 rounded-2xl bg-[#14211E] border border-[#26372F] flex items-center gap-2.5 text-left transition-all hover:bg-[#1B2B27]"
                     >
                       {completedSteps[st.id] ? (
-                        <CheckCircle2 className="w-4 h-4 text-[#0f5f59] flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#C8F25C] flex-shrink-0" />
                       ) : (
-                        <Circle className="w-4 h-4 text-[#98a2b3] flex-shrink-0" />
+                        <Circle className="w-4 h-4 text-[#6E7F78] flex-shrink-0" />
                       )}
                       <span
                         className={`text-xs ${
-                          completedSteps[st.id] ? 'line-through text-[#667085]' : 'text-[#1d2939]'
+                          completedSteps[st.id] ? 'line-through text-[#9AABA4]' : 'text-[#EEF2EC]'
                         }`}
                       >
                         {st.text}
@@ -751,7 +751,7 @@ export default function ScientistPhoneModal({
 
               {selectedProtocol === 'titration' && (
                 <div className="flex flex-col gap-2.5">
-                  <h4 className="text-xs font-bold text-[#4a1fb8]">Acid-Base Neutralization Titration</h4>
+                  <h4 className="text-xs font-bold text-[#C4B5FD]">Acid-Base Neutralization Titration</h4>
                   {[
                     { id: 't1', text: 'Fill burette with standard 0.1M NaOH solution' },
                     { id: 't2', text: 'Add 2-3 drops of Phenolphthalein indicator to analyte' },
@@ -763,16 +763,16 @@ export default function ScientistPhoneModal({
                     <button
                       key={st.id}
                       onClick={() => toggleStep(st.id)}
-                      className="p-2.5 rounded-2xl bg-[#fbfcfa] border border-[#d0d5dd] flex items-center gap-2.5 text-left transition-all hover:bg-white"
+                      className="p-2.5 rounded-2xl bg-[#14211E] border border-[#26372F] flex items-center gap-2.5 text-left transition-all hover:bg-[#1B2B27]"
                     >
                       {completedSteps[st.id] ? (
-                        <CheckCircle2 className="w-4 h-4 text-[#0f5f59] flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#C8F25C] flex-shrink-0" />
                       ) : (
-                        <Circle className="w-4 h-4 text-[#98a2b3] flex-shrink-0" />
+                        <Circle className="w-4 h-4 text-[#6E7F78] flex-shrink-0" />
                       )}
                       <span
                         className={`text-xs ${
-                          completedSteps[st.id] ? 'line-through text-[#667085]' : 'text-[#1d2939]'
+                          completedSteps[st.id] ? 'line-through text-[#9AABA4]' : 'text-[#EEF2EC]'
                         }`}
                       >
                         {st.text}
@@ -784,7 +784,7 @@ export default function ScientistPhoneModal({
 
               {selectedProtocol === 'circuits' && (
                 <div className="flex flex-col gap-2.5">
-                  <h4 className="text-xs font-bold text-[#b54708]">Ohm&apos;s Law &amp; Power Dissipation</h4>
+                  <h4 className="text-xs font-bold text-[#F5B454]">Ohm&apos;s Law &amp; Power Dissipation</h4>
                   {[
                     { id: 'c1', text: 'Inspect brass knife switch in open safe position' },
                     { id: 'c2', text: 'Set wirewound potentiometer to 50 Ohms resistance' },
@@ -795,16 +795,16 @@ export default function ScientistPhoneModal({
                     <button
                       key={st.id}
                       onClick={() => toggleStep(st.id)}
-                      className="p-2.5 rounded-2xl bg-[#fbfcfa] border border-[#d0d5dd] flex items-center gap-2.5 text-left transition-all hover:bg-white"
+                      className="p-2.5 rounded-2xl bg-[#14211E] border border-[#26372F] flex items-center gap-2.5 text-left transition-all hover:bg-[#1B2B27]"
                     >
                       {completedSteps[st.id] ? (
-                        <CheckCircle2 className="w-4 h-4 text-[#0f5f59] flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#C8F25C] flex-shrink-0" />
                       ) : (
-                        <Circle className="w-4 h-4 text-[#98a2b3] flex-shrink-0" />
+                        <Circle className="w-4 h-4 text-[#6E7F78] flex-shrink-0" />
                       )}
                       <span
                         className={`text-xs ${
-                          completedSteps[st.id] ? 'line-through text-[#667085]' : 'text-[#1d2939]'
+                          completedSteps[st.id] ? 'line-through text-[#9AABA4]' : 'text-[#EEF2EC]'
                         }`}
                       >
                         {st.text}
@@ -816,7 +816,7 @@ export default function ScientistPhoneModal({
 
               {selectedProtocol === 'analytical' && (
                 <div className="flex flex-col gap-2.5">
-                  <h4 className="text-xs font-bold text-[#0b4a6f]">Analytical Gravimetry & Centrifugation</h4>
+                  <h4 className="text-xs font-bold text-[#8CC8EE]">Analytical Gravimetry & Centrifugation</h4>
                   {[
                     { id: 'a1', text: 'Slide open acrylic draft shield door' },
                     { id: 'a2', text: 'Place weigh boat and press TARE button (0.0000g)' },
@@ -827,16 +827,16 @@ export default function ScientistPhoneModal({
                     <button
                       key={st.id}
                       onClick={() => toggleStep(st.id)}
-                      className="p-2.5 rounded-2xl bg-[#fbfcfa] border border-[#d0d5dd] flex items-center gap-2.5 text-left transition-all hover:bg-white"
+                      className="p-2.5 rounded-2xl bg-[#14211E] border border-[#26372F] flex items-center gap-2.5 text-left transition-all hover:bg-[#1B2B27]"
                     >
                       {completedSteps[st.id] ? (
-                        <CheckCircle2 className="w-4 h-4 text-[#0f5f59] flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#C8F25C] flex-shrink-0" />
                       ) : (
-                        <Circle className="w-4 h-4 text-[#98a2b3] flex-shrink-0" />
+                        <Circle className="w-4 h-4 text-[#6E7F78] flex-shrink-0" />
                       )}
                       <span
                         className={`text-xs ${
-                          completedSteps[st.id] ? 'line-through text-[#667085]' : 'text-[#1d2939]'
+                          completedSteps[st.id] ? 'line-through text-[#9AABA4]' : 'text-[#EEF2EC]'
                         }`}
                       >
                         {st.text}
@@ -853,14 +853,14 @@ export default function ScientistPhoneModal({
             <div className="p-4 flex flex-col gap-3 animate-in fade-in duration-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold text-[#1d2939]">Scientific Calculator</h3>
-                  <p className="text-[10px] text-[#667085]">Formulas for chemistry, physics & microscopy</p>
+                  <h3 className="text-xs font-bold text-[#EEF2EC]">Scientific Calculator</h3>
+                  <p className="text-[10px] text-[#9AABA4]">Formulas for chemistry, physics & microscopy</p>
                 </div>
-                <Calculator className="w-5 h-5 text-[#0f5f59]" />
+                <Calculator className="w-5 h-5 text-[#C8F25C]" />
               </div>
 
               {/* Mode Select */}
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#f3f5f4] border border-[#d0d5dd]">
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#1B2B27] border border-[#26372F]">
                 {(['molarity', 'ohms', 'dilution'] as const).map((m) => (
                   <button
                     key={m}
@@ -870,8 +870,8 @@ export default function ScientistPhoneModal({
                     }}
                     className={`py-1.5 rounded-xl text-[10px] font-bold uppercase transition-all ${
                       calcMode === m
-                        ? 'bg-[#0f5f59] text-white shadow'
-                        : 'text-[#667085] hover:text-[#1d2939]'
+                        ? 'bg-[#C8F25C] text-[#0C1513] shadow'
+                        : 'text-[#9AABA4] hover:text-[#EEF2EC]'
                     }`}
                   >
                     {m}
@@ -880,31 +880,31 @@ export default function ScientistPhoneModal({
               </div>
 
               {calcMode === 'molarity' && (
-                <div className="p-3.5 rounded-3xl bg-[#fbfcfa] border border-[#d0d5dd] flex flex-col gap-3">
-                  <span className="text-xs font-bold text-[#0f5f59]">Molarity Formula: M = n / V</span>
+                <div className="p-3.5 rounded-3xl bg-[#14211E] border border-[#26372F] flex flex-col gap-3">
+                  <span className="text-xs font-bold text-[#C8F25C]">Molarity Formula: M = n / V</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] text-[#667085] block mb-1">Moles (n):</label>
+                      <label className="text-[10px] text-[#9AABA4] block mb-1">Moles (n):</label>
                       <input
                         type="number"
                         value={calcInputs.moles}
                         onChange={(e) => setCalcInputs((p) => ({ ...p, moles: e.target.value }))}
-                        className="w-full bg-white border border-[#d0d5dd] rounded-xl px-2.5 py-1.5 text-xs text-[#1d2939]"
+                        className="w-full bg-[#1B2B27] border border-[#26372F] rounded-xl px-2.5 py-1.5 text-xs text-[#EEF2EC]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-[#667085] block mb-1">Volume (L):</label>
+                      <label className="text-[10px] text-[#9AABA4] block mb-1">Volume (L):</label>
                       <input
                         type="number"
                         value={calcInputs.volumeL}
                         onChange={(e) => setCalcInputs((p) => ({ ...p, volumeL: e.target.value }))}
-                        className="w-full bg-white border border-[#d0d5dd] rounded-xl px-2.5 py-1.5 text-xs text-[#1d2939]"
+                        className="w-full bg-[#1B2B27] border border-[#26372F] rounded-xl px-2.5 py-1.5 text-xs text-[#EEF2EC]"
                       />
                     </div>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#e7f2f1] border border-[#b7d6d3] flex items-center justify-between">
-                    <span className="text-xs text-[#0f5f59] font-medium">Calculated Molarity:</span>
-                    <span className="text-base font-bold text-[#1d2939]">
+                  <div className="p-3 rounded-2xl bg-[#C8F25C]/10 border border-[#C8F25C]/30 flex items-center justify-between">
+                    <span className="text-xs text-[#C8F25C] font-medium">Calculated Molarity:</span>
+                    <span className="text-base font-bold text-[#EEF2EC]">
                       {(parseFloat(calcInputs.moles) / (parseFloat(calcInputs.volumeL) || 1)).toFixed(4)} M
                     </span>
                   </div>
@@ -912,32 +912,32 @@ export default function ScientistPhoneModal({
               )}
 
               {calcMode === 'ohms' && (
-                <div className="p-3.5 rounded-3xl bg-[#fbfcfa] border border-[#d0d5dd] flex flex-col gap-3">
-                  <span className="text-xs font-bold text-[#b54708]">Ohm&apos;s Law: V = I × R | P = V × I</span>
+                <div className="p-3.5 rounded-3xl bg-[#14211E] border border-[#26372F] flex flex-col gap-3">
+                  <span className="text-xs font-bold text-[#F5B454]">Ohm&apos;s Law: V = I × R | P = V × I</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] text-[#667085] block mb-1">Voltage (V):</label>
+                      <label className="text-[10px] text-[#9AABA4] block mb-1">Voltage (V):</label>
                       <input
                         type="number"
                         value={calcInputs.voltage}
                         onChange={(e) => setCalcInputs((p) => ({ ...p, voltage: e.target.value }))}
-                        className="w-full bg-white border border-[#d0d5dd] rounded-xl px-2.5 py-1.5 text-xs text-[#1d2939]"
+                        className="w-full bg-[#1B2B27] border border-[#26372F] rounded-xl px-2.5 py-1.5 text-xs text-[#EEF2EC]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-[#667085] block mb-1">Resistance (Ω):</label>
+                      <label className="text-[10px] text-[#9AABA4] block mb-1">Resistance (Ω):</label>
                       <input
                         type="number"
                         value={calcInputs.resistance}
                         onChange={(e) => setCalcInputs((p) => ({ ...p, resistance: e.target.value }))}
-                        className="w-full bg-white border border-[#d0d5dd] rounded-xl px-2.5 py-1.5 text-xs text-[#1d2939]"
+                        className="w-full bg-[#1B2B27] border border-[#26372F] rounded-xl px-2.5 py-1.5 text-xs text-[#EEF2EC]"
                       />
                     </div>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#fef6ec] border border-[#f6d3a8] flex items-center justify-between">
+                  <div className="p-3 rounded-2xl bg-[#F5B454]/10 border border-[#F5B454]/30 flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] text-[#b54708] font-medium block">Current (I):</span>
-                      <span className="text-sm font-bold text-[#1d2939]">
+                      <span className="text-[11px] text-[#F5B454] font-medium block">Current (I):</span>
+                      <span className="text-sm font-bold text-[#EEF2EC]">
                         {(parseFloat(calcInputs.voltage) / (parseFloat(calcInputs.resistance) || 1)).toFixed(3)} A (
                         {(
                           (parseFloat(calcInputs.voltage) / (parseFloat(calcInputs.resistance) || 1)) *
@@ -947,8 +947,8 @@ export default function ScientistPhoneModal({
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[11px] text-[#b54708] font-medium block">Power (P):</span>
-                      <span className="text-sm font-bold text-[#1d2939]">
+                      <span className="text-[11px] text-[#F5B454] font-medium block">Power (P):</span>
+                      <span className="text-sm font-bold text-[#EEF2EC]">
                         {(
                           (parseFloat(calcInputs.voltage) ** 2) /
                           (parseFloat(calcInputs.resistance) || 1)
@@ -961,40 +961,40 @@ export default function ScientistPhoneModal({
               )}
 
               {calcMode === 'dilution' && (
-                <div className="p-3.5 rounded-3xl bg-[#fbfcfa] border border-[#d0d5dd] flex flex-col gap-3">
-                  <span className="text-xs font-bold text-[#0b4a6f]">Dilution: M₁ × V₁ = M₂ × V₂</span>
+                <div className="p-3.5 rounded-3xl bg-[#14211E] border border-[#26372F] flex flex-col gap-3">
+                  <span className="text-xs font-bold text-[#8CC8EE]">Dilution: M₁ × V₁ = M₂ × V₂</span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] text-[#667085] block mb-1">Stock M₁ (M):</label>
+                      <label className="text-[10px] text-[#9AABA4] block mb-1">Stock M₁ (M):</label>
                       <input
                         type="number"
                         value={calcInputs.m1}
                         onChange={(e) => setCalcInputs((p) => ({ ...p, m1: e.target.value }))}
-                        className="w-full bg-white border border-[#d0d5dd] rounded-xl px-2.5 py-1.5 text-xs text-[#1d2939]"
+                        className="w-full bg-[#1B2B27] border border-[#26372F] rounded-xl px-2.5 py-1.5 text-xs text-[#EEF2EC]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-[#667085] block mb-1">Stock V₁ (mL):</label>
+                      <label className="text-[10px] text-[#9AABA4] block mb-1">Stock V₁ (mL):</label>
                       <input
                         type="number"
                         value={calcInputs.v1}
                         onChange={(e) => setCalcInputs((p) => ({ ...p, v1: e.target.value }))}
-                        className="w-full bg-white border border-[#d0d5dd] rounded-xl px-2.5 py-1.5 text-xs text-[#1d2939]"
+                        className="w-full bg-[#1B2B27] border border-[#26372F] rounded-xl px-2.5 py-1.5 text-xs text-[#EEF2EC]"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-[#667085] block mb-1">Target M₂ (M):</label>
+                      <label className="text-[10px] text-[#9AABA4] block mb-1">Target M₂ (M):</label>
                       <input
                         type="number"
                         value={calcInputs.m2}
                         onChange={(e) => setCalcInputs((p) => ({ ...p, m2: e.target.value }))}
-                        className="w-full bg-white border border-[#d0d5dd] rounded-xl px-2.5 py-1.5 text-xs text-[#1d2939]"
+                        className="w-full bg-[#1B2B27] border border-[#26372F] rounded-xl px-2.5 py-1.5 text-xs text-[#EEF2EC]"
                       />
                     </div>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#eef6fb] border border-[#bcd7ea] flex items-center justify-between">
-                    <span className="text-xs text-[#0b4a6f] font-medium">Required Final Volume V₂:</span>
-                    <span className="text-base font-bold text-[#1d2939]">
+                  <div className="p-3 rounded-2xl bg-[#8CC8EE]/10 border border-[#8CC8EE]/30 flex items-center justify-between">
+                    <span className="text-xs text-[#8CC8EE] font-medium">Required Final Volume V₂:</span>
+                    <span className="text-base font-bold text-[#EEF2EC]">
                       {(
                         (parseFloat(calcInputs.m1) * parseFloat(calcInputs.v1)) /
                         (parseFloat(calcInputs.m2) || 1)
@@ -1012,18 +1012,18 @@ export default function ScientistPhoneModal({
             <div className="p-4 flex flex-col gap-3 animate-in fade-in duration-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold text-[#1d2939]">Laboratory Preferences</h3>
-                  <p className="text-[10px] text-[#667085]">Audio, graphics, and simulation configuration</p>
+                  <h3 className="text-xs font-bold text-[#EEF2EC]">Laboratory Preferences</h3>
+                  <p className="text-[10px] text-[#9AABA4]">Audio, graphics, and simulation configuration</p>
                 </div>
-                <Settings className="w-5 h-5 text-[#667085]" />
+                <Settings className="w-5 h-5 text-[#9AABA4]" />
               </div>
 
-              <div className="p-3.5 rounded-3xl bg-[#fbfcfa] border border-[#d0d5dd] flex flex-col gap-3">
+              <div className="p-3.5 rounded-3xl bg-[#14211E] border border-[#26372F] flex flex-col gap-3">
                 {/* Audio Mute */}
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-bold text-[#1d2939] block">Acoustic Sound Effects</span>
-                    <span className="text-[10px] text-[#667085]">Switch clicks, motor hums, liquid drops</span>
+                    <span className="text-xs font-bold text-[#EEF2EC] block">Acoustic Sound Effects</span>
+                    <span className="text-[10px] text-[#9AABA4]">Switch clicks, motor hums, liquid drops</span>
                   </div>
                   <button
                     onClick={() => {
@@ -1032,8 +1032,8 @@ export default function ScientistPhoneModal({
                     }}
                     className={`p-2 rounded-xl border transition-all ${
                       isMuted
-                        ? 'bg-rose-950/50 border-rose-500/40 text-[#b42318]'
-                        : 'bg-[#e7f2f1] border-[#b7d6d3] text-[#0f5f59]'
+                        ? 'bg-rose-950/50 border-rose-500/40 text-[#F97066]'
+                        : 'bg-[#C8F25C]/10 border-[#C8F25C]/30 text-[#C8F25C]'
                     }`}
                   >
                     {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -1041,16 +1041,16 @@ export default function ScientistPhoneModal({
                 </div>
 
                 {/* Telemetry Status */}
-                <div className="pt-2 border-t border-[#d0d5dd]">
-                  <span className="text-[10px] text-[#667085] block mb-1">Laboratory Environment</span>
-                  <div className="grid grid-cols-2 gap-2 text-[11px] text-[#344054]">
-                    <div className="p-2 rounded-xl bg-[#f3f5f4] border border-[#d0d5dd]">
-                      <span className="text-[9px] text-[#98a2b3] block">Temperature</span>
-                      <span className="font-mono font-bold text-[#0f5f59]">21.5 °C</span>
+                <div className="pt-2 border-t border-[#26372F]">
+                  <span className="text-[10px] text-[#9AABA4] block mb-1">Laboratory Environment</span>
+                  <div className="grid grid-cols-2 gap-2 text-[11px] text-[#C9D3CE]">
+                    <div className="p-2 rounded-xl bg-[#1B2B27] border border-[#26372F]">
+                      <span className="text-[9px] text-[#6E7F78] block">Temperature</span>
+                      <span className="font-mono font-bold text-[#C8F25C]">21.5 °C</span>
                     </div>
-                    <div className="p-2 rounded-xl bg-[#f3f5f4] border border-[#d0d5dd]">
-                      <span className="text-[9px] text-[#98a2b3] block">Atmospheric Pressure</span>
-                      <span className="font-mono font-bold text-[#0b4a6f]">101.3 kPa</span>
+                    <div className="p-2 rounded-xl bg-[#1B2B27] border border-[#26372F]">
+                      <span className="text-[9px] text-[#6E7F78] block">Atmospheric Pressure</span>
+                      <span className="font-mono font-bold text-[#8CC8EE]">101.3 kPa</span>
                     </div>
                   </div>
                 </div>
@@ -1060,14 +1060,14 @@ export default function ScientistPhoneModal({
         </div>
 
         {/* Bottom Navigation Dock */}
-        <div className="w-full py-2.5 px-4 bg-[#f3f5f4] border-t border-white/10 flex items-center justify-around z-20">
+        <div className="w-full py-2.5 px-4 bg-[#1B2B27] border-t border-white/10 flex items-center justify-around z-20">
           <button
             onClick={() => {
               soundFx.playClick();
               setActiveTab('home');
             }}
             className={`p-2 rounded-2xl flex flex-col items-center gap-0.5 transition-all ${
-              activeTab === 'home' ? 'text-[#0f5f59] scale-110' : 'text-[#667085] hover:text-[#1d2939]'
+              activeTab === 'home' ? 'text-[#C8F25C] scale-110' : 'text-[#9AABA4] hover:text-[#EEF2EC]'
             }`}
           >
             <Smartphone className="w-4 h-4" />
@@ -1080,7 +1080,7 @@ export default function ScientistPhoneModal({
               setActiveTab('ai');
             }}
             className={`p-2 rounded-2xl flex flex-col items-center gap-0.5 transition-all ${
-              activeTab === 'ai' ? 'text-[#4a1fb8] scale-110' : 'text-[#667085] hover:text-[#1d2939]'
+              activeTab === 'ai' ? 'text-[#C4B5FD] scale-110' : 'text-[#9AABA4] hover:text-[#EEF2EC]'
             }`}
           >
             <Bot className="w-4 h-4" />
@@ -1093,7 +1093,7 @@ export default function ScientistPhoneModal({
               setActiveTab('teleport');
             }}
             className={`p-2 rounded-2xl flex flex-col items-center gap-0.5 transition-all ${
-              activeTab === 'teleport' ? 'text-[#0f5f59] scale-110' : 'text-[#667085] hover:text-[#1d2939]'
+              activeTab === 'teleport' ? 'text-[#C8F25C] scale-110' : 'text-[#9AABA4] hover:text-[#EEF2EC]'
             }`}
           >
             <Compass className="w-4 h-4" />
@@ -1106,7 +1106,7 @@ export default function ScientistPhoneModal({
               setActiveTab('notebook');
             }}
             className={`p-2 rounded-2xl flex flex-col items-center gap-0.5 transition-all ${
-              activeTab === 'notebook' ? 'text-[#0b4a6f] scale-110' : 'text-[#667085] hover:text-[#1d2939]'
+              activeTab === 'notebook' ? 'text-[#8CC8EE] scale-110' : 'text-[#9AABA4] hover:text-[#EEF2EC]'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -1119,7 +1119,7 @@ export default function ScientistPhoneModal({
               soundFx.playClick();
               onClose();
             }}
-            className="p-2 rounded-2xl flex flex-col items-center gap-0.5 text-[#b42318] hover:text-[#b42318] transition-all"
+            className="p-2 rounded-2xl flex flex-col items-center gap-0.5 text-[#F97066] hover:text-[#F97066] transition-all"
             title="Lock Phone"
           >
             <X className="w-4 h-4" />
@@ -1128,7 +1128,7 @@ export default function ScientistPhoneModal({
         </div>
 
         {/* Home Indicator Bar */}
-        <div className="w-full pb-2 pt-1 flex justify-center bg-[#f3f5f4]">
+        <div className="w-full pb-2 pt-1 flex justify-center bg-[#1B2B27]">
           <div className="w-28 h-1 bg-[#98a2b3] rounded-full" />
         </div>
       </div>

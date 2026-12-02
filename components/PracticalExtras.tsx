@@ -16,14 +16,14 @@ export default function PracticalExtras({ def, answered, readings = [] }: { def:
   return (
     <div className="flex flex-col gap-2 mt-1">
       {actions.map((a) => (
-        <button key={a.label} onClick={() => { soundFx.playClick(); a.run(); }} className="py-2 rounded-lg bg-white border border-[#d0d5dd] hover:bg-[#f2f4f7] text-[#1d2939] text-sm">
+        <button key={a.label} onClick={() => { soundFx.playClick(); a.run(); }} className="py-2 rounded-lg bg-[#1B2B27] border border-[#26372F] hover:bg-[#26372F] text-[#EEF2EC] text-sm">
           {a.label}
         </button>
       ))}
 
       {def.id === 'osmosis' && lab.osmosis.tubes.some((t) => t.initial != null) && (
         <table className="text-xs tabular-nums w-full">
-          <thead className="text-[#667085]">
+          <thead className="text-[#9AABA4]">
             <tr><th className="text-left font-normal">Sucrose</th><th className="font-normal">Start g</th><th className="font-normal">End g</th><th className="font-normal">% change</th></tr>
           </thead>
           <tbody>
@@ -41,7 +41,7 @@ export default function PracticalExtras({ def, answered, readings = [] }: { def:
 
       {def.id === 'chroma' && lab.chroma.spots >= 3 && !lab.chroma.inSolvent && !lab.chroma.removed && (
         <div className="text-xs">
-          <p className="text-[#667085] mb-1">How deep will you hang the paper?</p>
+          <p className="text-[#9AABA4] mb-1">How deep will you hang the paper?</p>
           {[
             { h: 'high' as const, label: 'Baseline just above the solvent' },
             { h: 'low' as const, label: 'Baseline under the solvent' },
@@ -53,7 +53,7 @@ export default function PracticalExtras({ def, answered, readings = [] }: { def:
                 labStore.update('chroma', { height: o.h });
                 window.dispatchEvent(new CustomEvent('labbridge:benchTap', { detail: { station: 'chroma', id: 'chroma_paper' } }));
               }}
-              className="w-full min-h-10 mb-1 rounded-lg bg-white border border-[#d0d5dd] hover:bg-[#f2f4f7] text-[#1d2939] text-left px-3"
+              className="w-full min-h-10 mb-1 rounded-lg bg-[#1B2B27] border border-[#26372F] hover:bg-[#26372F] text-[#EEF2EC] text-left px-3"
             >
               {o.label}
             </button>
@@ -62,7 +62,7 @@ export default function PracticalExtras({ def, answered, readings = [] }: { def:
       )}
       {def.id === 'ohms-law' && readings.some((x) => x.extra?.R !== undefined) && (
         <table className="text-xs tabular-nums w-full">
-          <thead className="text-[#667085]">
+          <thead className="text-[#9AABA4]">
             <tr><th className="text-left font-normal">Rheostat</th><th className="font-normal">I / A</th><th className="font-normal">V / V</th></tr>
           </thead>
           <tbody>
@@ -73,7 +73,7 @@ export default function PracticalExtras({ def, answered, readings = [] }: { def:
         </table>
       )}
       {def.id === 'chroma' && lab.chroma.removed && (
-        <button onClick={() => setShowPaper((v) => !v)} className="py-2 rounded-lg bg-white border border-[#d0d5dd] hover:bg-[#f2f4f7] text-[#1d2939] text-sm">
+        <button onClick={() => setShowPaper((v) => !v)} className="py-2 rounded-lg bg-[#1B2B27] border border-[#26372F] hover:bg-[#26372F] text-[#EEF2EC] text-sm">
           {showPaper ? 'Hide' : 'Measure'} the chromatogram
         </button>
       )}
@@ -81,13 +81,13 @@ export default function PracticalExtras({ def, answered, readings = [] }: { def:
 
       {def.answer && !answered && (lab.osmosis.tubes.every((t) => t.final != null) || def.id !== 'osmosis') && (def.id !== 'chroma' || lab.chroma.removed) && (def.id !== 'ohms-law' || readings.filter((x) => x.extra?.R !== undefined).length >= 4) && (
         <div className="flex gap-2 items-end">
-          <label className="flex-1 text-xs text-[#667085]">
+          <label className="flex-1 text-xs text-[#9AABA4]">
             {def.answer.prompt}
             <input
               inputMode="decimal"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="mt-1 w-full bg-white border border-[#d0d5dd] text-[#1d2939] rounded-lg px-2 py-1.5 text-sm tabular-nums text-[#1d2939]"
+              className="mt-1 w-full bg-[#1B2B27] border border-[#26372F] text-[#EEF2EC] rounded-lg px-2 py-1.5 text-sm tabular-nums text-[#EEF2EC]"
             />
           </label>
           <button
@@ -96,7 +96,7 @@ export default function PracticalExtras({ def, answered, readings = [] }: { def:
               experiments.recordManual({ label: 'Answer', value: parseFloat(text), unit: def.answer!.unit });
               soundFx.playSuccessChime();
             }}
-            className="px-3 py-2 rounded-lg bg-[#0f5f59] text-white disabled:opacity-40 text-sm font-semibold"
+            className="px-3 py-2 rounded-lg bg-[#C8F25C] text-[#0C1513] disabled:opacity-40 text-sm font-semibold"
           >
             Submit
           </button>
