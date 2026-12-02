@@ -11,10 +11,10 @@ AWS SBG UNILORIN Community Day Pitch-A-Thon 2026. Fill every [bracket] before su
 **Team Lead's Name:** [Team lead's full name]
 
 **Name and Roles of team members:**
-- [Full name]: Developer
-- [Full name]: Cloud Engineer
-- [Full name]: Product Manager
-- [Full name]: [optional extra role, e.g. Science Lead / Research]
+- Abdul Samad Oyewole: Developer
+- Yaasir Adeyemo: Cloud Engineer
+- Yusroh Omowumi Olasupo: Product Manager
+- Fatiat Soyele Akorede: Researcher
 
 **Which domain does your project cover:** Education and EdTech
 
