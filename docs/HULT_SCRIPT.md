@@ -20,7 +20,7 @@ LabBridge is a 3D science lab that runs in the browser, on a phone or a laptop, 
 
 **5. curie**
 [1:30 to 1:50 · 20 s]
-Students are coached by Dr. Curie, our AI lab manager. She explains why each step matters, demonstrates it, then lets you try it. Her help fades as you improve, and at the end she marks your readings, technique and safety.
+Students are coached by Dr. Curie, our AI lab manager. She explains why each step matters, demonstrates it, then lets you try it. She uses each student's scores and mistakes to help them practise where they're weak, and at the end she marks your readings, technique and safety.
 
 **6. tested**
 [1:50 to 2:25 · 35 s]
