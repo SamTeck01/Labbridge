@@ -32,11 +32,11 @@ LabBridge serves SDG 4, quality education. We track three numbers every term: st
 
 **8. model**
 [3:00 to 3:20 · 20 s]
-Schools and departments pay, not students. Secondary schools pay ₦2,500 per student per term for every WAEC and NECO practical. Universities pay ₦5,000 per student per year, and each student gets the practicals for their own course. If a department needs a practical we don't have yet, we build it for a one-off fee. Companies and NGOs can sponsor schools with no lab at the same price.
+LabBridge is a real lab, and we price it like one. Secondary schools pay ₦2,500 per student per term for every WAEC and NECO practical. University students pay ₦20,000 a year, through their department, for the practicals on their course. Lecturers pay ₦50,000 a year for a class dashboard to assign and mark practicals. Researchers pay ₦200,000 a year for custom setups and data export. If a department needs a practical we don't have, we build it for a one-off fee.
 
 **9. unit**
 [3:20 to 3:45 · 25 s]
-Our costs are tiny because the 3D lab runs on the student's own phone. Even with a full library of practicals, serving a secondary student costs us about three hundred naira a term on AWS, and a university student about six hundred naira a year. That's a gross margin of about eighty-eight percent. With our team's running costs, we break even at about ten schools.
+Our costs are tiny because the 3D lab runs on the user's own device. Even with a full library of practicals, AWS costs us under a thousand naira a year for a student, a few hundred for a lecturer and about three thousand for a heavy researcher. That's a gross margin of almost ninety percent on schools and over ninety-five percent on universities. One university department of two hundred students and five lecturers brings in about four and a quarter million naira a year.
 
 **10. compare**
 [3:45 to 4:15 · 30 s]

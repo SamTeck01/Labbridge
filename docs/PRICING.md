@@ -58,17 +58,17 @@ Even a heavy university user costs **about ₦110 a term**, and a secondary scho
 
 During the pilot, our **$100 of AWS credits** and the AWS free tier cover almost all of this.
 
-## 6. Agreed prices
+## 6. Agreed prices (premium)
 
-| Who pays | What they get | Price | AWS cost to serve (full library) | Margin |
+| Who | What they get | Price | AWS cost per year | Margin |
 |---|---|---|---|---|
-| Secondary schools | Every WAEC/NECO practical, for each SS1–SS3 student | **₦2,500 per student per term** | ≈ ₦300 | ≈ 88% |
-| Universities / departments | The practicals for each student's own course | **₦5,000 per student per year** | ≈ ₦600 | ≈ 88% |
-| Departments needing something new | A custom practical built for their course | **One-off build fee** (to set; each takes ~1–2 weeks of developer time) | | |
-| Sponsors (CSR, NGOs) | Seats for schools with no lab | Same prices as above | | |
-| Students | Using it through their school | Free | | |
+| Secondary student (paid by the school) | Every WAEC/NECO practical | **₦2,500 per term** (₦7,500 a year) | ≈ ₦900 | ≈ 88% |
+| University student (paid via the department) | The practicals for their course | **₦20,000 per year** | ≈ ₦600 | ≈ 97% |
+| Lecturer | Class dashboard: assign, track and mark practicals | **₦50,000 per year** | ≈ ₦300 | ≈ 99% |
+| Researcher | Custom setups, repeated runs, data export | **₦200,000 per year** | ≈ ₦3,000 | ≈ 98% |
+| Department | A custom practical built for its course | **One-off build fee** (~1–2 weeks of work each) | | |
 
-Break-even: about ₦2.1M per term of team and running costs ÷ ₦2,200 kept per secondary student ≈ 950 students, which is **about 10 schools** of 100 students.
+Example: one university department with 200 students and 5 lecturers = 200 × ₦20,000 + 5 × ₦50,000 = **₦4.25M a year**.
 
 ## 7. What the team should confirm
 
