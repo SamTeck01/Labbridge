@@ -66,6 +66,7 @@ During the pilot, our **$100 of AWS credits** and the AWS free tier cover almost
 | University student (paid via the department) | The practicals for their course | **₦12,000 per year** | ≈ ₦600 | ≈ 95% |
 | Lecturer | Class dashboard: assign, track and mark practicals | **₦15,000 per year** | ≈ ₦300 | ≈ 98% |
 | Researcher | Custom setups, repeated runs, data export | **₦60,000 per year** | ≈ ₦3,000 | ≈ 95% |
+| Any student (free plan) | 3 starter practicals, limited Dr. Curie questions a day, score only | **Free** | ≈ ₦100–200 | |
 | Department | A custom practical built for its course | **One-off build fee** (~1–2 weeks of work each) | | |
 
 Example: one university department with 200 students and 5 lecturers = 200 × ₦12,000 + 5 × ₦15,000 = **₦2.475M a year**.
