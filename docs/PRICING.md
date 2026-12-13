@@ -76,3 +76,19 @@ Example: one university department with 200 students and 5 lecturers = 200 × �
 - **The prices:** ask 2–3 school owners and one head of department if ₦1,000 a term (or ₦1,500 a semester) is affordable. If they say yes too quickly, it's too low.
 - **The exchange rate:** recheck the naira rate on the day.
 - **AWS list prices:** double-check them on the AWS pricing pages before quoting them as final.
+
+## 8. Growth plan to 2030 (for judges' questions)
+
+| | 2027 | 2028 | 2029 | 2030 |
+|---|---|---|---|---|
+| Paying secondary schools / students | 10 / 1,000 | 80 / 8,000 | 400 / 40,000 | 1,500 / 150,000 |
+| Paying university departments / students | 2 / 400 | 15 / 3,000 | 60 / 12,000 | 150 / 30,000 |
+| Lecturers / researchers | 10 / 5 | 75 / 20 | 300 / 60 | 750 / 150 |
+| Free-plan students | 3,000 | 20,000 | 100,000 | 320,000 |
+| **Total students** | **4,400** | **31,000** | **152,000** | **500,000** |
+| **Revenue** | ₦12.8M | ₦98M | ₦452M | **₦1.5B** |
+| AWS cost | ₦1.5M | ₦12M | ₦55M | ₦200M |
+| Team, sales and operations | ₦7M | ₦40M | ₦200M | ₦650M |
+| **Profit** | ₦4M | ₦46M | ₦197M | **≈ ₦650M** |
+
+Assumptions: about 100 students per school; free users about 2× paying users; the team grows from 4 to about 40 people by 2030. Practicals completed in 2030 ≈ 180,000 paying × 10 + 320,000 free × 3 ≈ 2.8M a year.
