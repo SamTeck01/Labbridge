@@ -63,12 +63,12 @@ During the pilot, our **$100 of AWS credits** and the AWS free tier cover almost
 | Who | What they get | Price | AWS cost per year | Margin |
 |---|---|---|---|---|
 | Secondary student (paid by the school) | Every WAEC/NECO practical | **₦2,500 per term** (₦7,500 a year) | ≈ ₦900 | ≈ 88% |
-| University student (paid via the department) | The practicals for their course | **₦20,000 per year** | ≈ ₦600 | ≈ 97% |
-| Lecturer | Class dashboard: assign, track and mark practicals | **₦50,000 per year** | ≈ ₦300 | ≈ 99% |
-| Researcher | Custom setups, repeated runs, data export | **₦200,000 per year** | ≈ ₦3,000 | ≈ 98% |
+| University student (paid via the department) | The practicals for their course | **₦12,000 per year** | ≈ ₦600 | ≈ 95% |
+| Lecturer | Class dashboard: assign, track and mark practicals | **₦15,000 per year** | ≈ ₦300 | ≈ 98% |
+| Researcher | Custom setups, repeated runs, data export | **₦60,000 per year** | ≈ ₦3,000 | ≈ 95% |
 | Department | A custom practical built for its course | **One-off build fee** (~1–2 weeks of work each) | | |
 
-Example: one university department with 200 students and 5 lecturers = 200 × ₦20,000 + 5 × ₦50,000 = **₦4.25M a year**.
+Example: one university department with 200 students and 5 lecturers = 200 × ₦12,000 + 5 × ₦15,000 = **₦2.475M a year**.
 
 ## 7. What the team should confirm
 

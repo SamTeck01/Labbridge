@@ -32,11 +32,11 @@ LabBridge serves SDG 4, quality education. We track three numbers every term: st
 
 **8. model**
 [3:00 to 3:20 · 20 s]
-LabBridge is a real lab, and we price it like one. Secondary schools pay ₦2,500 per student per term for every WAEC and NECO practical. University students pay ₦20,000 a year, through their department, for the practicals on their course. Lecturers pay ₦50,000 a year for a class dashboard to assign and mark practicals. Researchers pay ₦200,000 a year for custom setups and data export. If a department needs a practical we don't have, we build it for a one-off fee.
+LabBridge is a real lab, and we price it like one. Secondary schools pay ₦2,500 per student per term for every WAEC and NECO practical. University students pay ₦12,000 a year, through their department, for the practicals on their course. Lecturers pay ₦15,000 a year for a class dashboard to assign and mark practicals. Researchers pay ₦60,000 a year for custom setups and data export. If a department needs a practical we don't have, we build it for a one-off fee.
 
 **9. unit**
 [3:20 to 3:45 · 25 s]
-Our costs are tiny because the 3D lab runs on the user's own device. Even with a full library of practicals, AWS costs us under a thousand naira a year for a student, a few hundred for a lecturer and about three thousand for a heavy researcher. That's a gross margin of almost ninety percent on schools and over ninety-five percent on universities. One university department of two hundred students and five lecturers brings in about four and a quarter million naira a year.
+Our costs are tiny because the 3D lab runs on the user's own device. Even with a full library of practicals, AWS costs us under a thousand naira a year for a student, a few hundred for a lecturer and about three thousand for a heavy researcher. That's a gross margin of almost ninety percent on schools and about ninety-five percent on universities. One university department of two hundred students and five lecturers brings in about two and a half million naira a year.
 
 **10. compare**
 [3:45 to 4:15 · 30 s]
