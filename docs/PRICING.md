@@ -58,22 +58,17 @@ Even a heavy university user costs **about ₦110 a term**, and a secondary scho
 
 During the pilot, our **$100 of AWS credits** and the AWS free tier cover almost all of this.
 
-## 6. Recommended prices
+## 6. Agreed prices
 
-AWS is not what drives the price; at ~₦100 per student it is almost nothing. The real costs are people: visiting schools, training teachers and support. So we price on **what schools can pay and what the alternatives cost**, not on AWS.
+| Who pays | What they get | Price | AWS cost to serve (full library) | Margin |
+|---|---|---|---|---|
+| Secondary schools | Every WAEC/NECO practical, for each SS1–SS3 student | **₦2,500 per student per term** | ≈ ₦300 | ≈ 88% |
+| Universities / departments | The practicals for each student's own course | **₦5,000 per student per year** | ≈ ₦600 | ≈ 88% |
+| Departments needing something new | A custom practical built for their course | **One-off build fee** (to set; each takes ~1–2 weeks of developer time) | | |
+| Sponsors (CSR, NGOs) | Seats for schools with no lab | Same prices as above | | |
+| Students | Using it through their school | Free | | |
 
-| Who pays | For whom | Suggested price | Margin after AWS |
-|---|---|---|---|
-| Secondary schools | Each SS1–SS3 student | **₦1,000 per student per term** (minimum 30 students) | ~94% |
-| Universities / departments | Each student on a lab course | **₦1,500 per student per semester** | ~93% |
-| Teachers and lecturers | Dashboard and assigning practicals | **Free** with their school's licence | |
-| Researchers / research groups | Heavy use and data export | **₦25,000 per group per term** (up to 10 people) | ~89% |
-| Sponsors (CSR, NGOs) | Schools with no lab | **₦1,000 per student per term**, same as schools | ~94% |
-| Students on their own | Everything | **Free, always** | |
-
-How it compares: a ₦1,000-a-term seat is about the cost of one textbook photocopy pack. Equipping a real school lab costs millions of naira, and foreign virtual labs are billed in dollars.
-
-**For the deck (slides 8 and 9), use: ₦1,000 per student per term. Cost to serve ≈ ₦100. Gross margin ≈ 90%.**
+Break-even: about ₦2.1M per term of team and running costs ÷ ₦2,200 kept per secondary student ≈ 950 students, which is **about 10 schools** of 100 students.
 
 ## 7. What the team should confirm
 
