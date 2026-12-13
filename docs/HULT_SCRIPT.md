@@ -24,7 +24,7 @@ Students are coached by Dr. Curie, our AI lab manager. She explains why each ste
 
 **6. tested**
 [1:50 to 2:25 · 35 s]
-We tested LabBridge with [NUMBER] students from [WHERE]. One of them told us: "[QUOTE]". Their feedback changed the product: [WHAT THEY SAID], so we [WHAT YOU CHANGED]. That is how we keep building: test with students, listen, change.
+We put our MVP in front of 10 students. One of them, Avail Adepoju, told us: "[AVAIL'S EXACT WORDS]". Testers kept getting lost looking for the right bench in a lab of ten. So we cut it to four tables, and now Dr. Curie walks you straight to your practical. That's how we build: test with students, listen, change.
 
 **7. impact**
 [2:25 to 3:00 · 35 s]
