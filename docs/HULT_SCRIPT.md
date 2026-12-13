@@ -1,0 +1,48 @@
+# LabBridge Hult Prize pitch: 5-minute script
+
+Slot 5:24 PM, Room B. 5 minutes of pitch, then 2 minutes of judges' comments. Replace every [BRACKET] before you present.
+
+**1. cover**
+[0:00 to 0:15 · 15 s]
+Good evening, judges. We are LabBridge. We put a working science lab in every Nigerian student’s pocket, so they can practise their practicals before they ever touch the glassware.
+
+**2. team**
+[0:15 to 0:40 · 25 s]
+We are four University of Ilorin students, and each of us owns one job. I’m Abdul Samad, our developer: I build the 3D lab and Dr. Curie. Yusroh is our product manager: she leads user testing and our school pilots. Yaasir is our cloud engineer: he runs our hosting, AI and security. Fatiat is our researcher: she runs our student research and measures our impact.
+
+**3. problem**
+[0:40 to 1:05 · 25 s]
+In our own labs at Unilorin, a whole group shares one burette and one microscope, so most of us just watched. Many secondary schools have no working lab at all, yet WAEC and NECO still examine practical skills. So students meet the apparatus for the first time in the exam hall, and they lose marks.
+
+**4. solution**
+[1:05 to 1:30 · 25 s]
+LabBridge is a 3D science lab that runs in the browser, on a phone or a laptop, even offline. Students do the practical themselves: they fill the burette, focus the microscope, wire the circuit. They see what each mistake does to their result, and they get marked like the exam. Nine practicals across biology, chemistry and physics are live today.
+
+**5. curie**
+[1:30 to 1:50 · 20 s]
+Students are coached by Dr. Curie, our AI lab manager. She explains why each step matters, demonstrates it, then lets you try it. Her help fades as you improve, and at the end she marks your readings, technique and safety.
+
+**6. tested**
+[1:50 to 2:25 · 35 s]
+We tested LabBridge with [NUMBER] students from [WHERE]. One of them told us: "[QUOTE]". Their feedback changed the product: [WHAT THEY SAID], so we [WHAT YOU CHANGED]. That is how we keep building: test with students, listen, change.
+
+**7. impact**
+[2:25 to 3:00 · 35 s]
+LabBridge serves SDG 4, quality education. We track three numbers every term: students reached, practicals completed, and how much practical scores improve compared with students who don't use it. Our 2030 goal is [2030 GOAL]. Impact grows with revenue: every school that pays funds free seats for schools that have no lab, so the more we earn, the more students we reach.
+
+**8. model**
+[3:00 to 3:20 · 20 s]
+Students never pay. Schools and university departments pay ₦[PRICE] per student per term, and get a teacher dashboard showing who is ready for lab day. Companies and NGOs sponsor schools that can't pay, as part of their CSR.
+
+**9. unit**
+[3:20 to 3:45 · 25 s]
+Our costs are tiny because the 3D lab runs on the student's own phone, not on our servers. Serving one student for a term costs us about one hundred naira for AI coaching and hosting. At ₦[PRICE] per student, that's a gross margin of about [MARGIN] percent. The real cost is reaching schools, which is why we start with Unilorin departments and partner schools.
+
+**10. compare**
+[3:45 to 4:15 · 30 s]
+Why will schools choose us? A physical lab costs millions of naira to equip and is still shared by a whole group. Videos are free, but students only watch, and nobody marks them. Foreign virtual labs are priced in dollars, need fast internet, and don't follow the WAEC syllabus. LabBridge is priced in naira, runs on a cheap phone even offline, follows WAEC practicals, and marks the student like an examiner.
+
+**11. close**
+[4:15 to 5:00 · 45 s]
+Next, we will pilot LabBridge with Unilorin departments and partner schools, and measure our three KPIs every term. We are looking for schools to pilot with, and mentors to help us scale. Every student deserves to do the experiment, not just watch it. Thank you. We'd love to hear your comments.
+(If time is short, cut straight to "Every student deserves to do the experiment".)
