@@ -28,7 +28,7 @@ We put our MVP in front of 10 students. One of them, Avail Adepoju, told us: "It
 
 **7. impact**
 [2:25 to 3:00 · 35 s]
-LabBridge serves SDG 4, quality education. We track three numbers every term: students reached, practicals completed, and how much practical scores improve compared with students who don't use it. Our 2030 goal is [2030 GOAL]. Impact grows with revenue: every school that pays funds free seats for schools that have no lab, so the more we earn, the more students we reach.
+LabBridge serves SDG 4, quality education. We track three numbers. Students reached: from 4,400 in 2027 to 500,000 by 2030, with 100,000 of them in schools that have no lab. Practicals completed: 2.8 million a year by 2030. And score gains, measured against students who don't use LabBridge, starting with our 2027 pilot. Impact grows with revenue: as we reach one and a half billion naira a year, that revenue and our sponsors fund seats for schools with no lab.
 
 **8. model**
 [3:00 to 3:20 · 20 s]
